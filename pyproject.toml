@@ -1,0 +1,26 @@
+[project]
+name = "cixerlab"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Cixer",email = "cixer_dev@proton.me"}
+]
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "sympy (>=1.14.0,<2.0.0)",
+    "antlr4-python3-runtime (==4.11.1)",
+    "igraph (>=1.0.0,<2.0.0)",
+    "numpy (>=2.5.3,<3.0.0)",
+]
+
+[tool.poetry]
+packages = [{include = "cixerlab", from = "src"}]
+
+
+[tool.poetry.group.docs.dependencies]
+sphinx = "^9.1.0"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
