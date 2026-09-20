@@ -5,7 +5,7 @@ import numpy as np
 from numpy.typing import NDArray
 import sympy as sp
 
-from src.model.instancer_graph.equation_graphs.main import EquationGraph
+from src.model.instancer_graph.equation_graphs.main import EquationGraphWrapper
 import src.model.helpers.debug_helpers as debug
 
 
@@ -19,18 +19,16 @@ class InstancerGraph(ig.Graph):
         self.equations = equations
         self.eq_graphs = self.create_eq_graphs()
         self.adjacency_matrix: NDArray[np.int64] = self.calc_adjacency_matrix()
-        super().__init__()
 
-        print("instance was initialized")
         debug.print_attributes(
             ("eq_graphs", "adjacency_matrix"),
             (self.eq_graphs, self.adjacency_matrix)
         )
 
-    def create_eq_graphs(self) -> list[EquationGraph]:
+    def create_eq_graphs(self) -> list[EquationGraphWrapper]:
         eq_graphs = []
         for eq in self.equations:
-            eq_graph = EquationGraph(eq, self.known_vars)
+            eq_graph = EquationGraphWrapper(eq, self.known_vars)
             eq_graphs.append(eq_graph)
         return eq_graphs
 

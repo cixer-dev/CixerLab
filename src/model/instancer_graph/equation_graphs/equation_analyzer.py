@@ -27,6 +27,7 @@ class EquationAnalyzer:
         self.vars_in_eq = self._get_eq_vars()
         self.unknown_vars = self.vars_in_eq.difference(self.known_vars)
         self.solved_eqs_map = self._solve_unknown_vars()
+        self.dependency_map: dict[str, list[str]] = self._get_dependency_map()
 
         print("New equation was analyzed")
         debug.print_attributes(
@@ -35,14 +36,16 @@ class EquationAnalyzer:
                 "known_vars",
                 "vars_in_eq",
                 "unknown_vars",
-                "solved_eqs_map"
+                "solved_eqs_map",
+                "dependency_map"
             ),
             (
                 self.known_vars_map,
                 self.known_vars,
                 self.vars_in_eq,
                 self.unknown_vars,
-                self.solved_eqs_map
+                self.solved_eqs_map,
+                self.dependency_map
             )
         )
 
@@ -71,3 +74,27 @@ class EquationAnalyzer:
             solved_eqs_map[symbol_name] = solutions
 
         return solved_eqs_map
+
+    def _get_dependency_map(self) -> dict[str, list[str]]:
+        dependency_map = {}
+        for var, solutions in self.solved_eqs_map.items():
+            smallest_dependencies \
+                = self._get_smallest_dependencies(solutions)
+            dependency_map[var] = smallest_dependencies
+        return dependency_map
+
+    @staticmethod
+    def _get_smallest_dependencies(solutions: list[sp.Expr]) -> list[str]:
+        smallest_dependencies \
+            = [str(symbol) for symbol in solutions[0].free_symbols]
+        for solution in solutions:
+            if solution == solutions[0]:
+                continue
+            else:
+                actual_dependencies \
+                    = [str(symbol) for symbol in solution.free_symbols]
+                actual_set_cardinality = len(actual_dependencies)
+                smallest_set_cardinality = len(smallest_dependencies)
+                if actual_set_cardinality < smallest_set_cardinality:
+                    smallest_dependencies = actual_dependencies
+        return smallest_dependencies
