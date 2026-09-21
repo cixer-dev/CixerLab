@@ -1,8 +1,6 @@
 from typing import Mapping
 
 import igraph as ig
-import numpy as np
-from numpy.typing import NDArray
 import sympy as sp
 
 from src.model.instancer_graph.equation_graphs.main import EquationGraphWrapper
@@ -17,38 +15,36 @@ class InstancerGraph(ig.Graph):
     ):
         self.known_vars = known_vars
         self.equations = equations
-        self.eq_graphs = self.create_eq_graphs()
-        self.adjacency_matrix: NDArray[np.int64] = self.calc_adjacency_matrix()
+        self.eq_graphs = self._create_eq_graphs()
+        self.graph_dependency_map = self._get_graph_dependency_map()
 
         debug.print_attributes(
-            ("eq_graphs", "adjacency_matrix"),
-            (self.eq_graphs, self.adjacency_matrix)
+            ("eq_graphs", "graph_dependency_map"),
+            (self.eq_graphs, self.graph_dependency_map)
         )
 
-    def create_eq_graphs(self) -> list[EquationGraphWrapper]:
+    def _create_eq_graphs(self) -> list[EquationGraphWrapper]:
         eq_graphs = []
         for eq in self.equations:
             eq_graph = EquationGraphWrapper(eq, self.known_vars)
             eq_graphs.append(eq_graph)
         return eq_graphs
 
-    def calc_adjacency_matrix(self) -> NDArray[np.int64]:
-        eq_graphs_count = len(self.eq_graphs)
-
-        adjacency_matrix = np.zeros(
-            (eq_graphs_count, eq_graphs_count),
-            dtype=np.int64,
-        )
-
-        for index_i, eq_graph_i in enumerate(self.eq_graphs):
+    def _get_graph_dependency_map(self) -> \
+            dict[EquationGraphWrapper, list[EquationGraphWrapper]]:
+        graph_dependency_map = {}
+        for eq_graph_i in self.eq_graphs:
             unknown_vars_i: set = eq_graph_i.unknown_vars
-            for index_j, eq_graph_j in enumerate(self.eq_graphs):
+            for eq_graph_j in self.eq_graphs:
                 unknown_vars_j: set = eq_graph_j.unknown_vars
-                if index_i == index_j:
+                if eq_graph_i == eq_graph_j:
                     continue
                 common_unknown_vars = unknown_vars_i.intersection(
                     unknown_vars_j
                 )
-                common_vars_cardinality = len(common_unknown_vars)
-                adjacency_matrix[index_i, index_j] = common_vars_cardinality
-        return adjacency_matrix
+                if common_unknown_vars:
+                    try:
+                        graph_dependency_map[eq_graph_j].append(eq_graph_i)
+                    except KeyError:
+                        graph_dependency_map[eq_graph_j] = [eq_graph_i]
+        return graph_dependency_map
