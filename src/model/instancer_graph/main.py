@@ -17,10 +17,19 @@ class InstancerGraph(ig.Graph):
         self.equations = equations
         self.eq_graphs = self._create_eq_graphs()
         self.graph_dependency_map = self._get_graph_dependency_map()
+        self.dag_graphs = self._get_dag_graphs()
 
         debug.print_attributes(
-            ("eq_graphs", "graph_dependency_map"),
-            (self.eq_graphs, self.graph_dependency_map)
+            (
+                "eq_graphs",
+                "graph_dependency_map",
+                "dag_graphs"
+            ),
+            (
+                self.eq_graphs,
+                self.graph_dependency_map,
+                self.dag_graphs
+            )
         )
 
     def _create_eq_graphs(self) -> list[EquationGraphWrapper]:
@@ -48,3 +57,7 @@ class InstancerGraph(ig.Graph):
                     except KeyError:
                         graph_dependency_map[eq_graph_j] = [eq_graph_i]
         return graph_dependency_map
+
+    def _get_dag_graphs(self) -> list[EquationGraphWrapper]:
+        dag_graphs = [graph for graph in self.eq_graphs if graph.is_dag]
+        return dag_graphs
