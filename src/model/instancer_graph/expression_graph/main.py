@@ -1,40 +1,49 @@
 import igraph as ig
 import sympy as sp
+import numpy as np
 
-from src.model.instancer_graph.expression_graph.expr_analyzer \
+from src.model.instancer_graph.expression_graph.expr_logic.expr_analyzer \
     import ExpressionAnalyzer
-from src.model.helpers import debug_helpers as debug
 
 
 class GraphWrapper:
+    """Wraps graph-based expression analysis and substitution."""
     def __init__(
         self,
         expr: sp.Expr,
-        known_symbols_map: dict[sp.Expr, list[sp.Number]],
+        known_symbols_map: dict[sp.Symbol, np.ndarray],
     ) -> None:
+        """
+        Initialize the class.
+
+        :param expr: The expression that represents the graph.
+        :type expr: sp.Expr
+        :param known_symbols_map: A map in which each key is a known symbol and
+            each value is an n-dimensional NumPy array containing SymPy Number
+            instances with defined values.
+        :type known_symbols_map: dict[sp.Symbol, np.ndarray]
+        """
         self.expr = expr
         self.known_symbols_map = known_symbols_map
         expr_analyzer = ExpressionAnalyzer(expr, known_symbols_map)
 
         self.unknown_symbols = expr_analyzer.unknown_symbols
-        self.dependency_map = expr_analyzer.dependency_map
-        self.solved_exprs_map = expr_analyzer.solved_exprs_map
-        self.graph_expr_to_dependency = expr_analyzer.graph_expr_to_dependency
+        self.solution = expr_analyzer.solution
+        self.formatted_smallest_symbol_to_dependency \
+            = expr_analyzer.formatted_smallest_symbol_to_dependency
 
-        debug.print_attribute("is_dag", self.is_dag)
-
-    def get_expr_to_substitution(self) -> dict[sp.Expr, list[sp.Number]]:
+    def get_symbol_to_substitution(self) -> dict[sp.Symbol, np.ndarray]:
         """
         Substitute and simplify all solutions for the object expression
 
-        :raises RuntimeError: The graph object is non DAG
-        :raises RuntimeError: A general error in substitution process
-        :return: A map where the key is an new solved symbol
-        and the value is a list with all its solutions
-        :rtype: dict[sp.Expr, list[sp.Number]]
+        :raises RuntimeError: The graph object is not a DAG
+        :raises RuntimeError: A general error in the substitution process
+        :return: A map where the key is a new solved symbol
+        and the value is an ndarray with all solutions
+        :rtype: dict[sp.Symbol, list[sp.Number]]
         """
         if not self.is_dag:
-            raise RuntimeError("Cannot solve a non-DAG graph.")
+            raise RuntimeError("Cannot solve a non-DAG.")
         if not self.unknown_symbols:
             return {}
         try:
@@ -45,49 +54,60 @@ class GraphWrapper:
             )
 
     @property
-    def symbol_to_values(self) -> dict[sp.Expr, list[sp.Number]]:
+    def symbol_to_values(self) -> dict[sp.Symbol, np.ndarray]:
         """
-        A map where the key is a solved symbol and the value is a
-        list of SymPy Numbers that solve the expression.
+        A map where the key is a solved symbol and the value is
+        an array of SymPy expressions providing the solution.
 
-        :rtype: dict[sp.Expr, list[sp.Number]]
+        :rtype: dict[sp.Symbol, np.ndarray]
         """
-        expr_to_substitution = {}
-        for unknown_symbol, solution_exprs in self.solved_exprs_map.items():
-            all_symbol_solutions \
-                = self.dependency_map[unknown_symbol]
-            numerical_solutions = []
-            for index, solution_expr in enumerate(solution_exprs):
-                solution_dependencies = all_symbol_solutions[index]
-                dependencies_value = {}
-                for dependency in solution_dependencies:
-                    if index < len(self.known_symbols_map[dependency]):
-                        dependencies_value[dependency] \
-                            = self.known_symbols_map[dependency][index]
-                    else:
-                        dependencies_value[dependency] \
-                            = self.known_symbols_map[dependency][-1]
-                numerical_solution = solution_expr.subs(dependencies_value)
-                if not isinstance(numerical_solution, sp.Number):
-                    RuntimeError(
-                        f"{numerical_solution!r} is an invalid solution."
+        symbol_to_substitution = {}
+        for symbol, solution_to_dependencies in zip(
+            self.solution.symbol_to_solutions,
+            self.solution.solution_to_dependencies.items()
+        ):
+            solution_expr, dependencies = solution_to_dependencies
+            numerical_solution_shape = []
+            for dep in dependencies:
+                possible_values = self.known_symbols_map[dep].size
+                numerical_solution_shape.append(possible_values)
+            numerical_solution = np.empty(
+                numerical_solution_shape,
+                dtype=object
+                )
+            for index in np.ndindex(numerical_solution.shape):
+                dependency_to_value = {}
+
+                for dependency, coordinate in zip(dependencies, index):
+                    dependency_value \
+                        = self.known_symbols_map[dependency].flat[coordinate]
+                    dependency_to_value[dependency] = dependency_value
+
+                numerical_value = solution_expr.subs(dependency_to_value)
+
+                if isinstance(numerical_value, sp.Expr):
+                    numerical_solution[index] = numerical_value
+                else:
+                    raise TypeError(
+                        "Numerical value must be a SymPy expression. "
+                        f"Got {numerical_value!r} of type "
+                        f"{type(numerical_value)!r}."
                     )
-                numerical_solutions.append(numerical_solution)
-            expr_to_substitution[unknown_symbol] = numerical_solutions
-        return expr_to_substitution
+            symbol_to_substitution[symbol] = numerical_solution
+        return symbol_to_substitution
 
     @property
     def is_dag(self) -> bool:
         """
-        Determine if the graph is a DAG (Directed Acyclic Graph) or not
+        Determine if the graph is a DAG (Directed Acyclic Graph) or not.
 
-        :return: True is is DAG or null and False otherwise
+        :return: True if it is a DAG or null, and False otherwise.
         :rtype: bool
         """
         if self.unknown_symbols:
             self.source_graph \
                 = ig.Graph.ListDict(
-                    self.graph_expr_to_dependency, directed=True
+                    self.formatted_smallest_symbol_to_dependency, directed=True
                     )
             return self.source_graph.is_dag()
         else:
