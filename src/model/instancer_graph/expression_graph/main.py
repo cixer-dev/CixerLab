@@ -3,7 +3,7 @@ import sympy as sp
 import numpy as np
 
 from src.model.instancer_graph.expression_graph.expr_logic.expr_analyzer \
-    import ExpressionAnalyzer
+    import ExpressionAnalyzer, Solution
 
 
 class GraphWrapper:
@@ -11,7 +11,7 @@ class GraphWrapper:
     def __init__(
         self,
         expr: sp.Expr,
-        known_symbols_map: dict[sp.Symbol, np.ndarray],
+        known_symbols: dict[sp.Symbol, np.ndarray],
     ) -> None:
         """
         Initialize the class.
@@ -24,13 +24,25 @@ class GraphWrapper:
         :type known_symbols_map: dict[sp.Symbol, np.ndarray]
         """
         self.expr = expr
-        self.known_symbols_map = known_symbols_map
-        expr_analyzer = ExpressionAnalyzer(expr, known_symbols_map)
+        self.known_symbols = known_symbols
 
-        self.unknown_symbols = expr_analyzer.unknown_symbols
-        self.solution = expr_analyzer.solution
-        self.formatted_smallest_symbol_to_dependency \
-            = expr_analyzer.formatted_smallest_symbol_to_dependency
+    @property
+    def expr_analyzer(self) -> ExpressionAnalyzer:
+        return ExpressionAnalyzer(self.expr, self.known_symbols)
+
+    @property
+    def unknown_symbols(self) -> set[sp.Symbol]:
+        return self.expr_analyzer.unknown_symbols
+
+    @property
+    def solution(self) -> Solution:
+        return self.expr_analyzer.solution
+
+    @property
+    def formatted_smallest_symbol_to_dependency(
+        self
+            ) -> dict[str, list[list[str]]]:
+        return self.expr_analyzer.formatted_smallest_symbol_to_dependency
 
     def get_symbol_to_substitution(self) -> dict[sp.Symbol, np.ndarray]:
         """
@@ -69,7 +81,7 @@ class GraphWrapper:
             solution_expr, dependencies = solution_to_dependencies
             numerical_solution_shape = []
             for dep in dependencies:
-                possible_values = self.known_symbols_map[dep].size
+                possible_values = self.known_symbols[dep].size
                 numerical_solution_shape.append(possible_values)
             numerical_solution = np.empty(
                 numerical_solution_shape,
@@ -80,7 +92,7 @@ class GraphWrapper:
 
                 for dependency, coordinate in zip(dependencies, index):
                     dependency_value \
-                        = self.known_symbols_map[dependency].flat[coordinate]
+                        = self.known_symbols[dependency].flat[coordinate]
                     dependency_to_value[dependency] = dependency_value
 
                 numerical_value = solution_expr.subs(dependency_to_value)
@@ -112,3 +124,18 @@ class GraphWrapper:
             return self.source_graph.is_dag()
         else:
             return False
+
+    def update_known_symbols(
+        self,
+        known_symbols: dict[sp.Symbol, np.ndarray]
+            ) -> None:
+        """
+        Set new value for known symbols attribute.
+
+        :param known_symbols: A new map for known symbols which
+            each key is a known symbol and
+            each value is an n-dimensional NumPy array containing SymPy Number
+            instances with defined values.
+        :type known_symbols: dict[sp.Symbol, np.ndarray]
+        """
+        self.known_symbols = known_symbols

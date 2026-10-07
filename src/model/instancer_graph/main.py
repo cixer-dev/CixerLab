@@ -21,18 +21,17 @@ class InstancerGraph(ig.Graph):
         Initialize the class.
 
         :param known_symbols: A map in which each key is a known symbol and
-        each value is an n-dimensional NumPy array containing SymPy Number
-        instances with defined values.
+            each value is an n-dimensional NumPy array containing SymPy Number
+            instances with defined values.
         :type known_symbols: dict[sp.Expr, np.ndarray]
         :param expressions: A tuple of SymPy expressions containing the symbols
-        to be discovered.
+            o be discovered.
         :type expressions: tuple[sp.Expr, ...]
         """
 
         self.known_symbols = known_symbols
         self.expressions = expressions
         self.solved_exprs = set()
-        self.solve_solvable_symbols()
 
         debug.print_attributes(
             {
@@ -46,7 +45,7 @@ class InstancerGraph(ig.Graph):
     def graph_wrappers(self) -> list[GraphWrapper]:
         """
         An array with instances of GraphWrapper
-        for each system expression
+        or each system expression
 
         :rtype: list[GraphWrapper]
         """
@@ -65,14 +64,14 @@ class InstancerGraph(ig.Graph):
 
     @property
     def graph_expr_to_dependency(self) -> \
-            dict[sp.Expr, list[sp.Expr]]:
+            dict[sp.Expr, list[sp.Symbol]]:
         """
         A map where each key is the graph expression attribute
-        in graph_wrappers and its value is an array of each
+        in graph_wrappers and its value is a list of each
         graph wrapper expression attribute that has common unknown
         symbols.
 
-        :rtype: dict[sp.Expr, list[sp.Expr]]
+        :rtype: dict[sp.Expr, list[sp.Symbol]]
         """
         graph_expr_to_dependency = {}
         for graph_wrapper_i in self.graph_wrappers:
@@ -82,7 +81,7 @@ class InstancerGraph(ig.Graph):
             unknown_symbols_i: set = graph_wrapper_i.unknown_symbols
             for graph_wrapper_j in self.graph_wrappers:
                 # A graph cannot depend on itself. It produces cyclic errors.
-                if graph_wrapper_i == graph_wrapper_j:
+                if graph_wrapper_i.expr == graph_wrapper_j.expr:
                     continue
 
                 graph_expr_j = graph_wrapper_j.expr
@@ -95,16 +94,16 @@ class InstancerGraph(ig.Graph):
         return graph_expr_to_dependency
 
     @property
-    def all_dag_graphs(self) -> set[GraphWrapper]:
+    def all_dags(self) -> set[GraphWrapper]:
         """
         A set of all DAG instances
 
         :rtype: set[GraphWrapper]
         """
-        all_dag_graphs = self._extract_dag_graphs(self.graph_wrappers)
-        return all_dag_graphs
+        all_dags = self._extract_dags(self.graph_wrappers)
+        return all_dags
 
-    def _extract_dag_graphs(
+    def _extract_dags(
         self,
         graphs: Iterable[GraphWrapper]
             ) -> set[GraphWrapper]:
@@ -116,12 +115,16 @@ class InstancerGraph(ig.Graph):
         :return: A set with all DAGs in the iterable
         :rtype: set[GraphWrapper]
         """
-        dag_graphs = set([graph for graph in graphs if graph.is_dag])
-        return dag_graphs
+        dags = set()
+        for graph in graphs:
+            graph.update_known_symbols(self.known_symbols)
+            if graph.is_dag:
+                dags.add(graph)
+        return dags
 
-    def _get_adjacent_to_dag_graphs(self) -> set[GraphWrapper]:
+    def _get_adjacent_to_dags(self) -> set[GraphWrapper]:
         adjacent_graphs = []
-        for graph_i in self.all_dag_graphs:
+        for graph_i in self.all_dags:
             adjacent_graphs_expr_i \
                 = self.graph_expr_to_dependency[graph_i.expr]
             adjacent_graphs_i = [
@@ -138,26 +141,23 @@ class InstancerGraph(ig.Graph):
         expressions. Update attributes in the object according to the
         new symbols.
         """
-        if self.all_dag_graphs:
-            adjacent_to_dag_graphs = self._get_adjacent_to_dag_graphs()
-            try:
-                for dag_graph in self.all_dag_graphs:
-                    self._update_instance(dag_graph)
-                adjacent_dag_graphs = self._extract_dag_graphs(
-                    adjacent_to_dag_graphs
+        if self.all_dags:
+            adjacent_to_dags = self._get_adjacent_to_dags()
+            for dag in self.all_dags:
+                self._update_instance(dag)
+            adjacent_dags = self._extract_dags(
+                adjacent_to_dags
+                )
+            while adjacent_dags:
+                for dag in adjacent_dags:
+                    self._update_instance(dag)
+                adjacent_to_dags = self._get_adjacent_to_dags()
+                adjacent_dags = self._extract_dags(
+                    adjacent_to_dags
                     )
-                while adjacent_dag_graphs:
-                    for dag_graph in adjacent_dag_graphs:
-                        self._update_instance(dag_graph)
-                    adjacent_to_dag_graphs = self._get_adjacent_to_dag_graphs()
-                    adjacent_dag_graphs = self._extract_dag_graphs(
-                        adjacent_to_dag_graphs
-                        )
-            except Exception:
-                raise
 
-    def _update_instance(self, dag_graph: GraphWrapper) -> None:
+    def _update_instance(self, dag: GraphWrapper) -> None:
         """Update the instance status using a new DAG solution"""
-        solved_symbols_map = dag_graph.get_symbol_to_substitution()
+        solved_symbols_map = dag.get_symbol_to_substitution()
         self.known_symbols.update(solved_symbols_map)
-        self.solved_exprs.add(dag_graph.expr)
+        self.solved_exprs.add(dag.expr)
