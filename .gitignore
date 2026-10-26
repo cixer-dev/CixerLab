@@ -48,4 +48,5 @@ dmypy.json
 *.spec
 temp/
 README.md
+todo.md
 docs/

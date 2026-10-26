@@ -31,8 +31,6 @@ class ExpressionAnalyzer:
     def symbols_in_expr(self) -> set[sp.Symbol]:
         """
         A set that contains all symbols in the expression
-
-        :rtype: set[sp.Symbol]
         """
         return set([
             symbol
@@ -44,44 +42,22 @@ class ExpressionAnalyzer:
         """
         An instance of the Solution class that represents data related
         to the algebraic solution of the expression
-
-        :rtype: Solution
         """
         return Solution(self.expr, self.known_symbols)
 
     @property
-    def smallest_symbol_to_dependency(self) \
-            -> dict[sp.Symbol, list[sp.Symbol]]:
-        """
-        A map where each key is a symbol and its value is the list
-        with the fewest unknown symbols of all
-
-        :rtype: dict[sp.Symbol, list[sp.Expr]]
-        """
-        smallest_dependency_map: dict[sp.Symbol, list[sp.Symbol]] = {}
-        for symbol, dependencies in \
-                self.solution.symbol_to_dependencies.items():
-            smallest_dependency = min(
-                dependencies.flat,
-                key=len
-            )
-            smallest_dependency_map[symbol] = list(smallest_dependency)
-        return smallest_dependency_map
-
-    @property
-    def formatted_smallest_symbol_to_dependency(self) \
+    def formatted_symbol_to_dependency(self) \
             -> dict[str, list[list[str]]]:
         """
         A map where each key is a symbol and its value is a list of
         dependencies. Each dependency is of string type.
-
-        :rtype: dict[sp.Expr, list[list[str]]]
         """
-        formatted_smallest_symbol_to_dependency = {}
-        for symbol, dependencies in self.smallest_symbol_to_dependency.items():
+        formatted_symbol_to_dependency = {}
+        for symbol, dependencies in \
+                self.solution.symbol_to_dependencies.items():
             symbol = str(symbol)
             dependencies = [
                 str(dep) for dep in dependencies if dep in self.unknown_symbols
             ]
-            formatted_smallest_symbol_to_dependency[symbol] = dependencies
-        return formatted_smallest_symbol_to_dependency
+            formatted_symbol_to_dependency[symbol] = dependencies
+        return formatted_symbol_to_dependency
