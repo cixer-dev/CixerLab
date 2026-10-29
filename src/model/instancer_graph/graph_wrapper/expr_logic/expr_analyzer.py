@@ -1,7 +1,7 @@
 import sympy as sp
 import numpy as np
 
-from src.model.instancer_graph.expression_graph.expr_logic.solution \
+from src.model.instancer_graph.graph_wrapper.expr_logic.solution \
     import Solution
 
 
@@ -47,7 +47,7 @@ class ExpressionAnalyzer:
 
     @property
     def formatted_symbol_to_dependency(self) \
-            -> dict[str, list[list[str]]]:
+            -> dict[str, list[str]]:
         """
         A map where each key is a symbol and its value is a list of
         dependencies. Each dependency is of string type.

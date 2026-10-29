@@ -3,10 +3,10 @@ from typing import Iterable, Optional
 import sympy as sp
 import numpy as np
 
-from src.model.instancer_graph.expression_graph.main import GraphWrapper
+from src.model.instancer_graph.graph_wrapper.main import GraphWrapper
 
 
-class TestGraphData:
+class InstanceData:
     """
     Store the data needed a TestGraphInstance in the return
     of fixtures in its module.

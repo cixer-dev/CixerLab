@@ -2,9 +2,9 @@ import sympy as sp
 import numpy as np
 import igraph as ig
 
-from src.model.helpers import debug_helpers as debug
-from src.model.instancer_graph.expression_graph.expr_logic.expr_analyzer \
+from src.model.instancer_graph.graph_wrapper.expr_logic.expr_analyzer \
     import ExpressionAnalyzer, Solution
+from src.model.helpers.errors_helper import TypeNotExpected
 
 
 class GraphWrapper:
@@ -58,7 +58,7 @@ class GraphWrapper:
     @property
     def formatted_symbol_to_dependency(
         self
-            ) -> dict[str, list[list[str]]]:
+            ) -> dict[str, list[str]]:
         """
         Return the smallest formatted mapping of symbols to
         their dependencies.
@@ -120,21 +120,25 @@ class GraphWrapper:
             all_substitutions = []
             for solution_expr in solutions:
                 if not isinstance(solution_expr, sp.Expr):
-                    raise TypeError(
-                        f"Solution expression is a {type(solution_expr)!r}"
-                        "Expected: Sympy Expression."
+                    raise TypeNotExpected(
+                        "Solution expression",
+                        solution_expr,
+                        sp.Expr
                     )
                 substitutions = self._calc_substitutions(solution_expr)
                 for sub in substitutions:
                     all_substitutions.append(sub)
             symbol_to_substitution[symbol] = np.array(all_substitutions)
-            debug.print_attribute(
-                "symbol_to_substitution",
-                symbol_to_substitution
-                )
         return symbol_to_substitution
 
     def _calc_substitutions(self, solution_expr) -> np.flatiter:
+        """
+        Calculate all the possible substitutions for the given solution
+        expression based at the known symbols value.
+
+        :param solution_expr: Solution expression for all the substitutions.
+        :return: A NumPy Flatiter that contains inside all substitutions found.
+        """
         dependencies \
             = list(self.solution.solution_to_dependencies[solution_expr])
         subs_shape = [self.known_symbols[dep].size for dep in dependencies]

@@ -3,12 +3,12 @@ import numpy as np
 import sympy as sp
 
 from src.model.instancer_graph.main import InstancerGraph
-from tests.unit.instancer_graph.graph_data import TestGraphData
-from src.model.instancer_graph.expression_graph.main import GraphWrapper
+from tests.instancer_graph.instance_data import InstanceData
+from src.model.instancer_graph.graph_wrapper.main import GraphWrapper
 
 
 @pytest.fixture
-def individual_linear_eq() -> TestGraphData:
+def individual_linear_eq() -> InstanceData:
     """
     Return an instance of TestGraphData corresponding to an
     individual linear equation and its unknown symbols.
@@ -36,7 +36,7 @@ def individual_linear_eq() -> TestGraphData:
     test_dag = graph_1
     test_solved_symbols = solvable_symbols_to_val
     test_solved_exprs = solvable_exprs
-    return TestGraphData(
+    return InstanceData(
         known_symbols,
         exprs,
         expr_to_dep,
@@ -54,7 +54,7 @@ def individual_linear_eq() -> TestGraphData:
 
 
 @pytest.fixture
-def linear_eqs_system() -> TestGraphData:
+def linear_eqs_system() -> InstanceData:
     """
     Return an instance of TestGraphData corresponding to a
     system of linear equation and its unknown symbols.
@@ -100,7 +100,7 @@ def linear_eqs_system() -> TestGraphData:
         d: np.array([3 * sp.I])
     }
     test_solved_exprs = {linear_eq_3}
-    return TestGraphData(
+    return InstanceData(
         known_symbols,
         exprs,
         expr_to_dep,
@@ -118,7 +118,7 @@ def linear_eqs_system() -> TestGraphData:
 
 
 @pytest.fixture
-def mixed_eqs_system() -> TestGraphData:
+def mixed_eqs_system() -> InstanceData:
     """
     Return an instance of TestGraphData corresponding to a
     system of mixed equation and its unknown symbols.
@@ -164,7 +164,7 @@ def mixed_eqs_system() -> TestGraphData:
         x: np.array([-5, 5])
     }
     test_solved_exprs = {eq_1}
-    return TestGraphData(
+    return InstanceData(
         known_symbols,
         exprs,
         expr_to_dep,
@@ -182,7 +182,7 @@ def mixed_eqs_system() -> TestGraphData:
 
 
 @pytest.fixture
-def incomplete_mixed_eqs_system() -> TestGraphData:
+def incomplete_mixed_eqs_system() -> InstanceData:
     """
     Return an instance of TestGraphData corresponding to a
     system of an incomplete mixed equation and its unknown symbols.
@@ -233,7 +233,7 @@ def incomplete_mixed_eqs_system() -> TestGraphData:
         x: np.array([-5, 5])
     }
     test_solved_exprs = {eq_1}
-    return TestGraphData(
+    return InstanceData(
         known_symbols,
         exprs,
         expr_to_dep,
@@ -251,7 +251,7 @@ def incomplete_mixed_eqs_system() -> TestGraphData:
 
 
 @pytest.fixture
-def unsolvable_linear_eqs_system() -> TestGraphData:
+def unsolvable_linear_eqs_system() -> InstanceData:
     """
     Return an instance of TestGraphData corresponding to a
     system of unsolvable linear equation and its unknown symbols.
@@ -289,7 +289,7 @@ def unsolvable_linear_eqs_system() -> TestGraphData:
     test_dag = None
     test_solved_symbols = {}
     test_solved_exprs = set()
-    return TestGraphData(
+    return InstanceData(
         known_symbols,
         exprs,
         expr_to_dep,
@@ -315,13 +315,13 @@ def unsolvable_linear_eqs_system() -> TestGraphData:
         "unsolvable_linear_eqs_system"
         )
     )
-def data(request) -> TestGraphData:
+def data(request) -> InstanceData:
     return request.getfixturevalue(request.param)
 
 
 class TestGraphInstance:
     @pytest.fixture(autouse=True)
-    def initialize_instance(self, data: TestGraphData) -> None:
+    def initialize_instance(self, data: InstanceData) -> None:
         self.instance = InstancerGraph(data.known_symbols, data.exprs)
 
     def test_graph_wrapper_prop(self) -> None:

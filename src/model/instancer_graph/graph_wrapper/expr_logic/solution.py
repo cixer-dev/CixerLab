@@ -1,5 +1,7 @@
 import sympy as sp
 
+from src.model.helpers.errors_helper import TypeNotExpected
+
 
 class Solution:
     def __init__(
@@ -38,10 +40,11 @@ class Solution:
         for solutions in self.symbol_to_solutions.values():
             for solution in solutions:
                 if not isinstance(solution, sp.Expr):
-                    raise TypeError(
-                        f"Solution need to be a SymPy Expression, "
-                        f"not a {type(solution)!r}"
-                        )
+                    raise TypeNotExpected(
+                        "Solution",
+                        solution,
+                        sp.Expr
+                    )
                 else:
                     dependencies = solution.free_symbols
                     solution_to_dependencies[solution] = dependencies
@@ -58,9 +61,10 @@ class Solution:
             dependencies = set()
             for solution in solutions:
                 if not isinstance(solution, sp.Expr):
-                    raise TypeError(
-                        f"Solutions needs to be a SymPy expression, "
-                        f"not a {type(solution)!r}"
+                    raise TypeNotExpected(
+                        "Solution",
+                        solution,
+                        sp.Expr
                     )
                 else:
                     dependencies \
