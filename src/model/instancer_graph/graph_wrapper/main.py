@@ -12,7 +12,7 @@ class GraphWrapper:
     def __init__(
         self,
         expr: sp.Expr,
-        known_symbols: dict[sp.Symbol, np.ndarray],
+        known_symbols_map: dict[sp.Symbol, np.ndarray],
     ) -> None:
         """
         Initialize the class.
@@ -23,7 +23,7 @@ class GraphWrapper:
             instances with defined values.
         """
         self.expr = expr
-        self.known_symbols = known_symbols
+        self.known_symbols = known_symbols_map
 
     @property
     def is_dag(self) -> bool:
@@ -74,7 +74,7 @@ class GraphWrapper:
 
     def update_known_symbols(
         self,
-        known_symbols: dict[sp.Symbol, np.ndarray]
+        known_symbols_map: dict[sp.Symbol, np.ndarray]
             ) -> None:
         """
         Set new value for known symbols attribute.
@@ -84,7 +84,7 @@ class GraphWrapper:
             each value is an n-dimensional NumPy array containing a
             SymPy Expression instances with defined values.
         """
-        self.known_symbols = known_symbols
+        self.known_symbols = known_symbols_map
 
     def get_symbol_to_substitution(self) -> dict[sp.Symbol, np.ndarray]:
         """

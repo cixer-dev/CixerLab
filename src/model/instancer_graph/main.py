@@ -14,7 +14,7 @@ class InstancerGraph():
     """
     def __init__(
         self,
-        known_symbols: dict[sp.Symbol, np.ndarray],
+        known_symbols_map: dict[sp.Symbol, np.ndarray],
         expressions: Iterable[sp.Expr]
     ):
         """
@@ -26,7 +26,7 @@ class InstancerGraph():
         :param expressions: An iterable of SymPy expressions containing the
             symbols to be discovered.
         """
-        self.known_symbols = known_symbols
+        self.known_symbols = known_symbols_map
         self.expressions = expressions
         self.solved_exprs = set()
 

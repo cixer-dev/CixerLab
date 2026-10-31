@@ -7,10 +7,10 @@ class Solution:
     def __init__(
         self,
         expression: sp.Expr,
-        excluded_symbols: set[sp.Symbol],
+        known_symbols: set[sp.Symbol],
     ):
         self.expression = expression
-        self.excluded_symbols = excluded_symbols
+        self.known_symbols = known_symbols
 
     @property
     def symbol_to_solutions(self) -> dict[sp.Symbol, list[sp.Expr]]:
@@ -21,7 +21,7 @@ class Solution:
         symbol_to_solutions = {}
 
         for symbol in self.expression.free_symbols:
-            if symbol in self.excluded_symbols:
+            if symbol in self.known_symbols:
                 continue
             solutions = sp.solve(
                 self.expression,
@@ -51,7 +51,7 @@ class Solution:
         return solution_to_dependencies
 
     @property
-    def symbol_to_dependencies(self) -> dict[sp.Symbol, set[sp.Symbol]]:
+    def symbol_to_dependencies(self) -> dict[sp.Expr, set[sp.Symbol]]:
         """
         A map where each key is a symbol and its value is a set[Symbol]
         that contains each dependent symbol.

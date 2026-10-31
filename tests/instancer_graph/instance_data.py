@@ -13,7 +13,7 @@ class InstanceData:
     """
     def __init__(
         self,
-        known_symbols: dict[sp.Symbol, np.ndarray],
+        known_symbols_map: dict[sp.Symbol, np.ndarray],
         exprs: Iterable[sp.Expr],
         exprs_to_dependency: dict[sp.Expr, set[sp.Symbol]],
         solvable_exprs: Iterable[sp.Expr],
@@ -27,7 +27,7 @@ class InstanceData:
         test_solved_symbols: dict[sp.Symbol, np.ndarray],
         test_solved_exprs: set[sp.Expr]
     ) -> None:
-        self.known_symbols = known_symbols
+        self.known_symbols = known_symbols_map
         self.exprs = exprs
         self.exprs_to_dependency = exprs_to_dependency
         self.solvable_exprs = solvable_exprs

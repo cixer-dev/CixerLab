@@ -306,13 +306,58 @@ def unsolvable_linear_eqs_system() -> InstanceData:
     )
 
 
+@pytest.fixture
+def complex_constant_eq() -> InstanceData:
+    x = sp.symbols("x")
+    expr = sp.sqrt(sp.pi * x / 4 * sp.I)
+
+    known_symbols = {}
+    exprs = {expr}
+    expr_to_dep = {expr: set()}
+    solvable_exprs = {expr}
+
+    graph = GraphWrapper(expr, known_symbols)
+    graphs = {graph}
+    dags = graphs
+
+    exprs_adjacent_to_dags = set()
+    solvable_symbols = {x}
+    solvable_symbols_to_val = {
+        x: np.array([sp.Integer(0)])
+    }
+
+    test_expr = expr
+    test_dag = graph
+    test_solved_symbols = {
+        x: np.array([sp.Integer(0)])
+    }
+    test_solved_exprs = {expr}
+
+    return InstanceData(
+        known_symbols,
+        exprs,
+        expr_to_dep,  # type: ignore
+        solvable_exprs,
+        graphs,
+        dags,
+        exprs_adjacent_to_dags,
+        solvable_symbols,
+        solvable_symbols_to_val,
+        test_expr,
+        test_dag,
+        test_solved_symbols,
+        test_solved_exprs,  # type: ignore
+    )
+
+
 @pytest.fixture(
     params=(
         "individual_linear_eq",
         "linear_eqs_system",
         "mixed_eqs_system",
         "incomplete_mixed_eqs_system",
-        "unsolvable_linear_eqs_system"
+        "unsolvable_linear_eqs_system",
+        "complex_constant_eq"
         )
     )
 def data(request) -> InstanceData:

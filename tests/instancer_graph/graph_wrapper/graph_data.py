@@ -10,7 +10,7 @@ class GraphData:
     def __init__(
         self,
         expr: sp.Expr,
-        known_symbols: dict[sp.Symbol, np.ndarray],
+        known_symbols_map: dict[sp.Symbol, np.ndarray],
         is_dag: bool,
         unknown_symbols: set[sp.Symbol],
         formatted_symbol_to_dependency: dict[str, list[str]],
@@ -19,7 +19,7 @@ class GraphData:
         test_solution_to_subs: tuple[sp.Expr, np.flatiter],
     ):
         self.expr = expr
-        self.known_symbols = known_symbols
+        self.known_symbols = known_symbols_map
         self.is_dag = is_dag
         self.unknown_symbols = unknown_symbols
         self.formatted_symbol_to_dependency = (

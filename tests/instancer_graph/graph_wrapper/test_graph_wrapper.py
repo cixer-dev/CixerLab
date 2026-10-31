@@ -20,7 +20,7 @@ def first_pythagorean_triple():
 
     return GraphData(
         expr=expr,
-        known_symbols={},
+        known_symbols_map={},
         is_dag=True,
         unknown_symbols={c},
         formatted_symbol_to_dependency={"c": []},
@@ -40,7 +40,7 @@ def zero_fraction_product():
 
     return GraphData(
         expr=expr,
-        known_symbols={
+        known_symbols_map={
             p: np.array([5]),
             q: np.array([2]),
             r: np.array([3]),
@@ -64,7 +64,7 @@ def trigonometric_irrational():
 
     return GraphData(
         expr=expr,
-        known_symbols={theta: np.array([sp.pi / 4])},
+        known_symbols_map={theta: np.array([sp.pi / 4])},
         is_dag=True,
         unknown_symbols={y},
         formatted_symbol_to_dependency={"y": []},
