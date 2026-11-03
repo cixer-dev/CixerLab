@@ -47,5 +47,6 @@ dmypy.json
 .qmake.stash
 *.spec
 temp/
-*SECURITY.md
 todo.md
+github_scripts
+.github
