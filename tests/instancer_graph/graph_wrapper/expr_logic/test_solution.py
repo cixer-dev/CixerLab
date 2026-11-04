@@ -62,11 +62,52 @@ def complex_constant() -> SolutionData:
     )
 
 
-@pytest.fixture(params=(
-    "linear_equation",
-    "quadratic_equation",
-    "complex_constant",
-))
+@pytest.fixture
+def diff_eq() -> SolutionData:
+    y, x = sp.symbols("y x")
+    eq = y - sp.diff((x**3-1)**100)
+    known_symbols = {x}
+
+    return SolutionData(
+        expr=eq,
+        known_symbols=known_symbols,
+        symbol_to_solutions={
+            y: [300 * x**2 * (x**3-1)**99]
+        },
+        solution_to_dependencies={
+            300 * x**2 * (x**3-1)**99: {x}
+        },
+        symbol_to_dependencies={
+            y: {x}
+        }
+    )
+
+
+@pytest.fixture
+def integral_eq() -> SolutionData:
+    y, x = sp.symbols("y x")
+    integrand = 2 * x * sp.cos(x**2)
+    eq = y - sp.integrate(integrand, x)
+    solution = sp.sin(x**2)
+
+    return SolutionData(
+        expr=eq,
+        known_symbols={x},
+        symbol_to_solutions={y: [solution]},  # type: ignore
+        solution_to_dependencies={solution: {x}},  # type: ignore
+        symbol_to_dependencies={y: {x}},
+    )
+
+
+@pytest.fixture(
+    params=(
+        "linear_equation",
+        "quadratic_equation",
+        "complex_constant",
+        "diff_eq",
+        "integral_eq",
+    )
+)
 def data(request) -> SolutionData:
     return request.getfixturevalue(request.param)
 
