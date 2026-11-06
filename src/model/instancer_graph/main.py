@@ -19,14 +19,8 @@ class InstancerGraph():
     ):
         """
         Initialize the class.
-
-        :param known_symbols: A map in which each key is a known symbol and
-            each value is an n-dimensional NumPy array containing SymPy Number
-            instances with defined values.
-        :param expressions: An iterable of SymPy expressions containing the
-            symbols to be discovered.
         """
-        self.known_symbols = known_symbols_map
+        self.known_symbols_map = known_symbols_map
         self.expressions = expressions
         self.solved_exprs = set()
 
@@ -71,7 +65,7 @@ class InstancerGraph():
         """
         dags = set()
         for graph in graphs:
-            graph.update_known_symbols(self.known_symbols)
+            graph.update_known_symbols(self.known_symbols_map)
             if graph.is_dag:
                 dags.add(graph)
         return dags
@@ -95,7 +89,7 @@ class InstancerGraph():
     def _update_instance(self, dag: GraphWrapper) -> None:
         """Update the instance status using a new DAG solution"""
         solved_symbols_map = dag.get_symbol_to_substitution()
-        self.known_symbols.update(solved_symbols_map)
+        self.known_symbols_map.update(solved_symbols_map)
         self.solved_exprs.add(dag.expr)
 
     @property
@@ -116,7 +110,7 @@ class InstancerGraph():
         """
         graph_wrappers = []
         for expr in self.expressions:
-            graph_wrapper = GraphWrapper(expr, self.known_symbols)
+            graph_wrapper = GraphWrapper(expr, self.known_symbols_map)
             graph_wrappers.append(graph_wrapper)
         return graph_wrappers
 

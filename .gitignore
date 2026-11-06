@@ -50,3 +50,4 @@ temp/
 todo.md
 github_scripts
 .github
+*.lock

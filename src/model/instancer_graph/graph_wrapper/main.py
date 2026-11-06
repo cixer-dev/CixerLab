@@ -16,14 +16,9 @@ class GraphWrapper:
     ) -> None:
         """
         Initialize the class.
-
-        :param expr: The expression that represents the graph.
-        :param known_symbols_map: A map in which each key is a known symbol and
-            each value is an n-dimensional NumPy array containing SymPy Number
-            instances with defined values.
         """
         self.expr = expr
-        self.known_symbols = known_symbols_map
+        self.known_symbols_map = known_symbols_map
 
     @property
     def is_dag(self) -> bool:
@@ -70,7 +65,7 @@ class GraphWrapper:
         """
         Return the expression analyzer for this graph wrapper.
         """
-        return ExpressionAnalyzer(self.expr, self.known_symbols)
+        return ExpressionAnalyzer(self.expr, self.known_symbols_map)
 
     def update_known_symbols(
         self,
@@ -78,13 +73,8 @@ class GraphWrapper:
             ) -> None:
         """
         Set new value for known symbols attribute.
-
-        :param known_symbols: A new map for known symbols which
-            each key is a known symbol and
-            each value is an n-dimensional NumPy array containing a
-            SymPy Expression instances with defined values.
         """
-        self.known_symbols = known_symbols_map
+        self.known_symbols_map = known_symbols_map
 
     def get_symbol_to_substitution(self) -> dict[sp.Symbol, np.ndarray]:
         """
@@ -114,7 +104,7 @@ class GraphWrapper:
         """
         symbol_to_substitution = {}
         for symbol, solutions in self.solution.symbol_to_solutions.items():
-            if symbol in self.known_symbols:
+            if symbol in self.known_symbols_map:
                 continue
 
             all_substitutions = []
@@ -141,13 +131,13 @@ class GraphWrapper:
         """
         dependencies \
             = list(self.solution.solution_to_dependencies[solution_expr])
-        subs_shape = [self.known_symbols[dep].size for dep in dependencies]
+        subs_shape = [self.known_symbols_map[dep].size for dep in dependencies]
         subs = np.empty(subs_shape, dtype=object)
         for sub_idx in np.ndindex(subs.shape):
             dependency_to_val = {}
             for idx, size in enumerate(sub_idx):
                 dep = dependencies[idx]
-                dep_val = self.known_symbols[dep].flat[size]
+                dep_val = self.known_symbols_map[dep].flat[size]
                 dependency_to_val[dep] = dep_val
             substitution = solution_expr.subs(dependency_to_val)
             subs[sub_idx] = substitution

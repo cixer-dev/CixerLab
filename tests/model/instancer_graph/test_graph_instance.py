@@ -3,7 +3,7 @@ import numpy as np
 import sympy as sp
 
 from src.model.instancer_graph.main import InstancerGraph
-from tests.instancer_graph.instance_data import InstanceData
+from tests.model.instancer_graph.instance_data import InstanceData
 from src.model.instancer_graph.graph_wrapper.main import GraphWrapper
 
 
@@ -367,36 +367,39 @@ def data(request) -> InstanceData:
 class TestGraphInstance:
     @pytest.fixture(autouse=True)
     def initialize_instance(self, data: InstanceData) -> None:
-        self.instance = InstancerGraph(data.known_symbols, data.exprs)
+        self.instance = InstancerGraph(data.known_symbols_map, data.exprs)
 
     def test_graph_wrapper_prop(self) -> None:
         for graph in self.instance.graph_wrappers:
             assert isinstance(graph, GraphWrapper)
 
-    def test_expr_to_graph_prop(self, data) -> None:
+    def test_expr_to_graph_prop(self, data: InstanceData) -> None:
         for expr, graph in self.instance.expr_to_graph.items():
             assert expr in data.exprs
             assert isinstance(graph, GraphWrapper)
 
-    def test_graph_exprs_to_dependencies_prop(self, data) -> None:
+    def test_graph_exprs_to_dependencies_prop(
+        self,
+        data: InstanceData
+            ) -> None:
         assert (
             data.exprs_to_dependency
             == self.instance.graph_expr_to_dependency
         )
 
-    def test_extract_all_dags(self, data) -> None:
+    def test_extract_all_dags(self, data: InstanceData) -> None:
         for dag in self.instance.all_dags:
             assert isinstance(dag, GraphWrapper)
             assert dag.is_dag is True
             assert dag.expr in data.solvable_exprs
 
-    def test_extract_dags(self, data) -> None:
+    def test_extract_dags(self, data: InstanceData) -> None:
         extracted_dags = self.instance._extract_dags(data.graphs)
         for e in extracted_dags:
             print(e.expr)
         assert data.dags == extracted_dags
 
-    def test_get_adjacent_to_dags(self, data) -> None:
+    def test_get_adjacent_to_dags(self, data: InstanceData) -> None:
         self.instance.solve_solvable_symbols()
         exprs_adjacent_to_dags = {
             graph.expr
@@ -404,18 +407,18 @@ class TestGraphInstance:
         }
         assert data.exprs_adjacent_to_dags == exprs_adjacent_to_dags
 
-    def test_update_instance(self, data) -> None:
+    def test_update_instance(self, data: InstanceData) -> None:
         if data.test_dag:
             self.instance._update_instance(data.test_dag)
-            data.known_symbols.update(data.test_solved_symbols)
+            data.known_symbols_map.update(data.test_solved_symbols)
         assert data.test_solved_exprs == self.instance.solved_exprs
-        assert data.known_symbols == self.instance.known_symbols
+        assert data.known_symbols_map == self.instance.known_symbols_map
 
-    def test_solve_solvable_symbols(self, data) -> None:
-        expected_symbols = data.known_symbols.copy()
+    def test_solve_solvable_symbols(self, data: InstanceData) -> None:
+        expected_symbols = data.known_symbols_map.copy()
         expected_symbols.update(data.solvable_symbols_to_value)
         self.instance.solve_solvable_symbols()
         assert data.solvable_exprs == self.instance.solved_exprs
         for expected_symbol, expected_value in expected_symbols.items():
-            known_value = data.known_symbols[expected_symbol]
+            known_value = data.known_symbols_map[expected_symbol]
             assert np.array_equiv(expected_value, known_value)

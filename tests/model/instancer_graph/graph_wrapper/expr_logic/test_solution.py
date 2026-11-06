@@ -3,7 +3,7 @@ import sympy as sp
 
 from src.model.instancer_graph.graph_wrapper.expr_logic.solution \
     import Solution
-from tests.instancer_graph.graph_wrapper.expr_logic.solution_data \
+from tests.model.instancer_graph.graph_wrapper.expr_logic.solution_data \
     import SolutionData
 
 

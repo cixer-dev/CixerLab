@@ -2,7 +2,7 @@ import pytest
 import sympy as sp
 import numpy as np
 
-from tests.instancer_graph.graph_wrapper.graph_data import \
+from tests.model.instancer_graph.graph_wrapper.graph_data import \
     GraphData
 from src.model.instancer_graph.graph_wrapper.main import GraphWrapper
 from src.model.instancer_graph.graph_wrapper.expr_logic.solution \
@@ -90,7 +90,7 @@ class TestGraphWrapper:
     @pytest.fixture(autouse=True)
     def init_graph(self, data: GraphData):
         """Initialize a GraphWrapper instance for each test."""
-        self.graph = GraphWrapper(data.expr, data.known_symbols)
+        self.graph = GraphWrapper(data.expr, data.known_symbols_map)
 
     def test_is_dag_prop(self, data: GraphData):
         """Check that the graph's DAG property matches the test data."""
@@ -116,7 +116,7 @@ class TestGraphWrapper:
     def test_update_known_symbols(self, data: GraphData):
         """Check that the graph updates its known symbols correctly."""
         self.graph.update_known_symbols(data.update_test_known_symbols)
-        assert data.update_test_known_symbols == self.graph.known_symbols
+        assert data.update_test_known_symbols == self.graph.known_symbols_map
 
     def test_get_symbol_to_substitution_prop(self, data: GraphData):
         """Check substitutions returned by the graph's getter."""

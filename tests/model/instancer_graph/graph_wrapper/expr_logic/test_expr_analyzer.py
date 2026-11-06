@@ -6,7 +6,7 @@ from src.model.instancer_graph.graph_wrapper.expr_logic.expr_analyzer \
     import ExpressionAnalyzer
 from src.model.instancer_graph.graph_wrapper.expr_logic.solution \
     import Solution
-from tests.instancer_graph.graph_wrapper.expr_logic.\
+from tests.model.instancer_graph.graph_wrapper.expr_logic.\
     expression_analyzer_data import ExpressionAnalyzerData
 
 
