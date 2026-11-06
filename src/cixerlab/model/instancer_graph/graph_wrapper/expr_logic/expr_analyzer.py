@@ -1,7 +1,7 @@
 import sympy as sp
 import numpy as np
 
-from src.model.instancer_graph.graph_wrapper.expr_logic.solution \
+from src.cixerlab.model.instancer_graph.graph_wrapper.expr_logic.solution \
     import Solution
 
 

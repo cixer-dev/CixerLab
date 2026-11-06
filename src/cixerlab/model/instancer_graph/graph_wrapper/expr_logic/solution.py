@@ -1,6 +1,6 @@
 import sympy as sp
 
-from src.model.helpers.errors_helper import TypeNotExpected
+from src.cixerlab.model.helpers.errors_helper import TypeNotExpected
 
 
 class Solution:

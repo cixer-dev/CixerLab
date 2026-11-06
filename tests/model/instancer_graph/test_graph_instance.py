@@ -2,9 +2,9 @@ import pytest
 import numpy as np
 import sympy as sp
 
-from src.model.instancer_graph.main import InstancerGraph
+from src.cixerlab.model.instancer_graph.main import InstancerGraph
 from tests.model.instancer_graph.instance_data import InstanceData
-from src.model.instancer_graph.graph_wrapper.main import GraphWrapper
+from src.cixerlab.model.instancer_graph.graph_wrapper.main import GraphWrapper
 
 
 @pytest.fixture

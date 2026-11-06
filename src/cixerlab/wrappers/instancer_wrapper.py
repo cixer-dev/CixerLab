@@ -1,8 +1,8 @@
 import sympy as sp
-from src.model.helpers import format_helpers as formatter
+from src.cixerlab.model.helpers import format_helpers as formatter
 from typing import TypeAlias, Iterable, MutableMapping
 
-from src.model.instancer_graph.main import InstancerGraph
+from src.cixerlab.model.instancer_graph.main import InstancerGraph
 
 
 SymbolLike: TypeAlias = str | sp.Symbol

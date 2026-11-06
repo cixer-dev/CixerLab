@@ -2,7 +2,7 @@ import sympy as sp
 import numpy as np
 from typing import Iterable, MutableMapping, TypeAlias
 
-from src.model.helpers.errors_helper import TypeNotExpected
+from src.cixerlab.model.helpers.errors_helper import TypeNotExpected
 
 
 SymbolLike: TypeAlias = str | sp.Symbol

@@ -3,7 +3,7 @@ import numpy as np
 import pytest
 from typing import Iterable, TypeAlias, MutableMapping
 
-from src.model.helpers import format_helpers as formatter
+from src.cixerlab.model.helpers import format_helpers as formatter
 
 
 SymbolLike: TypeAlias = str | sp.Symbol

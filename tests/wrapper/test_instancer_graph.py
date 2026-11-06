@@ -5,7 +5,7 @@ import numpy as np
 import pytest
 import sympy as sp
 
-from src.wrappers.instancer_wrapper import InstancerWrapper
+from src.cixerlab.wrappers.instancer_wrapper import InstancerWrapper
 
 
 SymbolLike: TypeAlias = str | sp.Symbol

@@ -2,9 +2,9 @@ import sympy as sp
 import numpy as np
 import igraph as ig
 
-from src.model.instancer_graph.graph_wrapper.expr_logic.expr_analyzer \
+from src.cixerlab.model.instancer_graph.graph_wrapper.expr_logic.expr_analyzer \
     import ExpressionAnalyzer, Solution
-from src.model.helpers.errors_helper import TypeNotExpected
+from src.cixerlab.model.helpers.errors_helper import TypeNotExpected
 
 
 class GraphWrapper:

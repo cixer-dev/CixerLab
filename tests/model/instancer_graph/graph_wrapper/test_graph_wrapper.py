@@ -4,10 +4,10 @@ import numpy as np
 
 from tests.model.instancer_graph.graph_wrapper.graph_data import \
     GraphData
-from src.model.instancer_graph.graph_wrapper.main import GraphWrapper
-from src.model.instancer_graph.graph_wrapper.expr_logic.solution \
+from src.cixerlab.model.instancer_graph.graph_wrapper.main import GraphWrapper
+from src.cixerlab.model.instancer_graph.graph_wrapper.expr_logic.solution \
     import Solution
-from src.model.instancer_graph.graph_wrapper.expr_logic.expr_analyzer \
+from src.cixerlab.model.instancer_graph.graph_wrapper.expr_logic.expr_analyzer \
     import ExpressionAnalyzer
 
 

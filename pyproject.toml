@@ -1,6 +1,6 @@
 [project]
 name = "cixerlab"
-version = "0.2.0"
+version = "0.2.1"
 description = ""
 authors = [
     {name = "Cixer",email = "cixer_dev@proton.me"}

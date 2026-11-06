@@ -3,7 +3,7 @@ from typing import Iterable
 import sympy as sp
 import numpy as np
 
-from src.model.instancer_graph.graph_wrapper.main \
+from src.cixerlab.model.instancer_graph.graph_wrapper.main \
     import GraphWrapper
 
 
