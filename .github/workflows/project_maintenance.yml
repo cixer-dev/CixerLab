@@ -1,0 +1,242 @@
+name: Project Maintenance
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  update_release:
+    name: Test, build wheel, and update requirements
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      can_compare: ${{ steps.prepare.outputs.can_compare }}
+      comparison_exit_code: ${{ steps.compare_versions.outputs.comparison_exit_code }}
+      tested_correctly: ${{ steps.tests.outputs.tested_correctly }}
+      wheel_built: ${{ steps.build_wheel.outputs.wheel_built }}
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
+
+      - name: Prepare previous and current pyproject.toml files
+        id: prepare
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+
+          current_pyproject_path="$GITHUB_WORKSPACE/pyproject.toml"
+          previous_pyproject_path="$RUNNER_TEMP/previous-pyproject.toml"
+
+          if [[ ! -f "$current_pyproject_path" ]]; then
+            echo "The current commit does not contain pyproject.toml."
+            exit 1
+          fi
+
+          if ! git rev-parse HEAD^ >/dev/null 2>&1; then
+            echo "There is no previous commit to compare."
+            echo "can_compare=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if ! git cat-file -e "HEAD^:pyproject.toml" 2>/dev/null; then
+            echo "The previous commit did not contain pyproject.toml."
+            echo "can_compare=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          git show HEAD^:pyproject.toml > "$previous_pyproject_path"
+
+          {
+            echo "can_compare=true"
+            echo "previous_pyproject_path=$previous_pyproject_path"
+            echo "current_pyproject_path=$current_pyproject_path"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+
+      - name: Install Poetry and project dependencies
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          bash github_scripts/linux_poetry_initializer.sh
+
+      - name: Run tests
+        id: tests
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+
+          if poetry run python -m github_scripts.run_tests; then
+            echo "tested_correctly=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "tested_correctly=false" >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+
+      - name: Compare project versions
+        id: compare_versions
+        if: steps.prepare.outputs.can_compare == 'true'
+        shell: bash
+        run: |
+          set -uo pipefail
+
+          set +e
+          poetry run python -m github_scripts.project_version_comparator.main \
+            "$RUNNER_TEMP/previous-pyproject.toml" \
+            "$GITHUB_WORKSPACE/pyproject.toml"
+          comparison_exit_code=$?
+          set -e
+
+          echo "comparison_exit_code=$comparison_exit_code" >> "$GITHUB_OUTPUT"
+      - name: Build the project wheel
+        id: build_wheel
+        if: >-
+          ${{
+            steps.prepare.outputs.can_compare == 'true' &&
+            steps.compare_versions.outputs.comparison_exit_code != '5'
+          }}
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+
+          if bash .github_scripts/build_wheel.sh &&
+             find dist -maxdepth 1 -type f -name '*.whl' -print -quit |
+               grep -q .; then
+            echo "wheel_built=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "wheel_built=false" >> "$GITHUB_OUTPUT"
+            echo "Wheel build failed or produced no .whl file."
+            exit 1
+          fi
+
+      - name: Upload wheel artifact
+        if: steps.build_wheel.outcome == 'success'
+        uses: actions/upload-artifact@v7
+        with:
+          name: wheel-release
+          path: dist/*.whl
+          if-no-files-found: error
+
+      - name: Update requirements.txt
+        if: >-
+          ${{
+            steps.prepare.outputs.can_compare == 'true' &&
+            steps.compare_versions.outputs.comparison_exit_code != '4' &&
+            steps.compare_versions.outputs.comparison_exit_code != '5'
+          }}
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          bash github_scripts/update_requirements.sh
+
+      - name: Commit requirements.txt
+        if: >-
+          ${{
+            steps.prepare.outputs.can_compare == 'true' &&
+            steps.compare_versions.outputs.comparison_exit_code != '4' &&
+            steps.compare_versions.outputs.comparison_exit_code != '5'
+          }}
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+
+          requirements_file="$GITHUB_WORKSPACE/requirements.txt"
+
+          if [[ ! -f "$requirements_file" ]]; then
+            echo "requirements.txt was not found."
+            exit 1
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -- "$requirements_file"
+
+          if git diff --cached --quiet; then
+            echo "requirements.txt has no changes."
+            exit 0
+          fi
+
+          git commit -m "Update requirements.txt [skip ci]"
+          git push
+
+  publish_release:
+    name: Publish GitHub release
+    runs-on: ubuntu-latest
+    needs:
+      - update_release
+    if: >-
+      ${{
+        github.ref == 'refs/heads/main' &&
+        needs.update_release.outputs.can_compare == 'true' &&
+        needs.update_release.outputs.comparison_exit_code != '5' &&
+        needs.update_release.outputs.wheel_built == 'true'
+      }}
+    permissions:
+      contents: write
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v5
+
+      - name: Download wheel artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: wheel-release
+          path: dist
+
+      - name: Publish project release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+
+          mapfile -t wheel_files < <(
+            find dist -maxdepth 1 -type f -name '*.whl' -print
+          )
+
+          if [[ "${#wheel_files[@]}" -ne 1 ]]; then
+            echo "Expected exactly one wheel in dist; found ${#wheel_files[@]}."
+            exit 1
+          fi
+
+          version="$(
+            python -c '
+          import tomllib
+          from pathlib import Path
+
+          project = tomllib.loads(Path("pyproject.toml").read_text())
+          version = project.get("project", {}).get("version")
+          if version is None:
+              version = project.get("tool", {}).get("poetry", {}).get("version")
+          if not version:
+              raise SystemExit("Could not determine the project version.")
+          print(version)
+          '
+          )"
+
+          tag="v${version}"
+          wheel_file="${wheel_files[0]}"
+
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists. Replacing its wheel asset."
+            gh release upload "$tag" "$wheel_file" --clobber
+          else
+            echo "Creating GitHub release $tag."
+            gh release create "$tag" "$wheel_file" \
+              --title "CixerLab v${version}" \
+              --generate-notes
+          fi
