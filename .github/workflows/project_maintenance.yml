@@ -111,7 +111,7 @@ jobs:
         run: |
           set -Eeuo pipefail
 
-          if bash .github_scripts/build_wheel.sh &&
+          if bash github_scripts/build_wheel.sh &&
              find dist -maxdepth 1 -type f -name '*.whl' -print -quit |
                grep -q .; then
             echo "wheel_built=true" >> "$GITHUB_OUTPUT"
