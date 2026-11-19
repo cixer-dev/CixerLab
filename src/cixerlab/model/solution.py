@@ -1,22 +1,31 @@
 import sympy as sp
 
-from src.cixerlab.model.helpers.errors_helper import TypeNotExpected
+from src.cixerlab.helpers.errors_helper import TypeNotExpected
 
 
 class Solution:
+    """
+    Solve an expression for its unknown symbols.
+    """
+
     def __init__(
         self,
         expression: sp.Expr,
         known_symbols: set[sp.Symbol],
     ):
+        """Initialize a solution for an expression.
+        :param expression: The SymPy expression to solve.
+        :param known_symbols: The symbols whose values are already known.
+        """
         self.expression = expression
         self.known_symbols = known_symbols
 
     @property
     def symbol_to_solutions(self) -> dict[sp.Symbol, list[sp.Expr]]:
-        """
-        A map where each key is a symbol and its value is a
-        list of expressions with the given solutions for the expression.
+        """Return the solutions for each unknown symbol.
+
+        :return: A mapping from each unknown symbol to a list of expressions
+            that solve the input expression for that symbol.
         """
         symbol_to_solutions = {}
 
@@ -32,9 +41,10 @@ class Solution:
 
     @property
     def solution_to_dependencies(self) -> dict[sp.Expr, set[sp.Symbol]]:
-        """
-        A map where each key is a solution expression and its value
-        is a list of the dependencies of each symbol in the expression
+        """Return the symbols used by each solution expression.
+
+        :return: A mapping from each solution expression to the set of symbols
+            on which it depends.
         """
         solution_to_dependencies = {}
         for solutions in self.symbol_to_solutions.values():
@@ -52,9 +62,10 @@ class Solution:
 
     @property
     def symbol_to_dependencies(self) -> dict[sp.Expr, set[sp.Symbol]]:
-        """
-        A map where each key is a symbol and its value is a set[Symbol]
-        that contains each dependent symbol.
+        """Return the dependencies of each unknown symbol.
+
+        :return: A mapping from each unknown symbol to the set of symbols used
+            by its solution expressions.
         """
         symbol_to_dependencies = {}
         for symbol, solutions in self.symbol_to_solutions.items():

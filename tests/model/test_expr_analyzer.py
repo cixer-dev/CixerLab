@@ -2,11 +2,11 @@ import sympy as sp
 import numpy as np
 import pytest
 
-from src.cixerlab.model.instancer_graph.graph_wrapper.expr_logic.expr_analyzer \
+from src.cixerlab.model.expr_analyzer \
     import ExpressionAnalyzer
-from src.cixerlab.model.instancer_graph.graph_wrapper.expr_logic.solution \
+from src.cixerlab.model.solution \
     import Solution
-from tests.model.instancer_graph.graph_wrapper.expr_logic.\
+from tests.model.\
     expression_analyzer_data import ExpressionAnalyzerData
 
 

@@ -2,7 +2,7 @@ import sympy as sp
 import numpy as np
 from typing import Iterable, MutableMapping, TypeAlias
 
-from src.cixerlab.model.helpers.errors_helper import TypeNotExpected
+from src.cixerlab.helpers.errors_helper import TypeNotExpected
 
 
 SymbolLike: TypeAlias = str | sp.Symbol
@@ -12,6 +12,11 @@ MathematicalExpressionLike: TypeAlias = str | int | sp.Expr
 def format_math_exprs(
     exprs: Iterable[MathematicalExpressionLike]
         ) -> tuple[sp.Expr]:
+    """Format mathematical expressions as SymPy expressions.
+
+    :param exprs: Expressions to format.
+    :returns: A tuple that contains the formatted expressions.
+    """
     formatted_exprs = []
     for expr in exprs:
         if isinstance(expr, sp.Expr):
@@ -27,6 +32,13 @@ def format_known_symbol_map(
         SymbolLike,
         Iterable[MathematicalExpressionLike]]
         ) -> dict[sp.Symbol, np.ndarray]:
+    """Format a mapping of symbols to their known values.
+
+    :param known_symbol_map: A mapping where each key is a SymbolLike
+        object and its value is an iterable of possible values.
+        The values are MathematicalExpressionLike objects.
+    :returns: The formatted mapping.
+    """
     formatted_symbol_map = {}
     for symbol, values in known_symbol_map.items():
         formatted_symbol = format_to_symbol(symbol)
@@ -36,6 +48,14 @@ def format_known_symbol_map(
 
 
 def format_to_symbol(symbol: SymbolLike) -> sp.Symbol:
+    """Format a single symbol.
+
+    :param symbol: A SymbolLike object.
+    :raises TypeNotExpected: If the provided symbol cannot be converted to a
+        SymPy Symbol.
+    :raises TypeError: If the provided symbol is not an ASCII string.
+    :return: A formatted SymPy Symbol object.
+    """
     if isinstance(symbol, str):
         if symbol.isascii():
             formatted_symbol = sp.symbols(symbol)
@@ -59,6 +79,13 @@ def format_to_symbol(symbol: SymbolLike) -> sp.Symbol:
 def format_to_value(
     values: Iterable[MathematicalExpressionLike]
         ) -> np.ndarray:
+    """Format values as objects readable by SymPy.
+
+    :param values: A homogeneous iterable of MathematicalExpressionLike
+        objects.
+    :return: A vector containing the values formatted as SymPy
+        expressions.
+    """
     formatted_values = []
     print(values)
     for val in values:

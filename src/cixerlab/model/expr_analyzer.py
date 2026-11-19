@@ -1,12 +1,12 @@
 import sympy as sp
 import numpy as np
 
-from src.cixerlab.model.instancer_graph.graph_wrapper.expr_logic.solution \
+from src.cixerlab.model.solution \
     import Solution
 
 
 class ExpressionAnalyzer:
-    """Analyze and solve a mathematical expression from LaTeX."""
+    """Analyze and solve a mathematical expression represented by SymPy."""
 
     def __init__(
         self,
@@ -16,21 +16,26 @@ class ExpressionAnalyzer:
         """Initialize an expression analyzer.
 
         :param expression: The SymPy expression to analyze.
-        :param known_symbols_map: A mapping whose keys are known symbols
-        and whose values are NumPy arrays containing SymPy numbers.
+        :param known_symbols_map: A mapping whose keys are known symbols and
+            whose values are vectors containing values compatible with SymPy
+            numbers.
         """
+
         self.expr = expression
         self.known_symbols_map = known_symbols_map
         self.known_symbols = set(known_symbols_map)
 
     @property
     def unknown_symbols(self) -> set[sp.Symbol]:
+        """
+        :return: A set with the symbols that do not have a defined value
+        """
         return self.symbols_in_expr.difference(self.known_symbols)
 
     @property
     def symbols_in_expr(self) -> set[sp.Symbol]:
         """
-        A set that contains all symbols in the expression
+        :return: A set that contains all symbols in the expression
         """
         return set([
             symbol
@@ -40,8 +45,8 @@ class ExpressionAnalyzer:
     @property
     def solution(self) -> Solution:
         """
-        An instance of the Solution class that represents data related
-        to the algebraic solution of the expression
+        :return: An instance of the Solution class initialized with
+        the known symbols.
         """
         return Solution(self.expr, self.known_symbols)
 
@@ -49,8 +54,8 @@ class ExpressionAnalyzer:
     def formatted_symbol_to_dependency(self) \
             -> dict[str, list[str]]:
         """
-        A map where each key is a symbol and its value is a list of
-        dependencies. Each dependency is of string type.
+        :return: A mapping where each key is a symbol and its value is a list
+            of dependencies. Each dependency is a string.
         """
         formatted_symbol_to_dependency = {}
         for symbol, dependencies in \

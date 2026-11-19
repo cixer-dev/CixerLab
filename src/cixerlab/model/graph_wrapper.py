@@ -2,9 +2,9 @@ import sympy as sp
 import numpy as np
 import igraph as ig
 
-from src.cixerlab.model.instancer_graph.graph_wrapper.expr_logic.expr_analyzer \
+from src.cixerlab.model.expr_analyzer \
     import ExpressionAnalyzer, Solution
-from src.cixerlab.model.helpers.errors_helper import TypeNotExpected
+from src.cixerlab.helpers.errors_helper import TypeNotExpected
 
 
 class GraphWrapper:
@@ -14,18 +14,24 @@ class GraphWrapper:
         expr: sp.Expr,
         known_symbols_map: dict[sp.Symbol, np.ndarray],
     ) -> None:
-        """
-        Initialize the class.
+        """Initialize a graph wrapper.
+
+        :param expr: The SymPy expression that represents the program.
+        :param known_symbols_map: A mapping whose keys are SymPy symbols and
+            whose values are vectors with possible values. These
+            values must be compatible with SymPy's solve function and may
+            be Python primitives, NumPy values, or SymPy values.
         """
         self.expr = expr
         self.known_symbols_map = known_symbols_map
 
     @property
     def is_dag(self) -> bool:
-        """
-        Determine if the graph is a DAG (Directed Acyclic Graph) or not.
+        """Determine whether the graph is
+        a directed acyclic graph (DAG).
 
-        :return: True if it is a DAG or null, and False otherwise.
+        :return: True if the graph is a DAG;
+            False otherwise.
         """
         if self.unknown_symbols:
             self.source_graph \
@@ -39,14 +45,14 @@ class GraphWrapper:
     @property
     def unknown_symbols(self) -> set[sp.Symbol]:
         """
-        Return the symbols whose values are unknown.
+        :return: The symbols whose values are unknown.
         """
         return self.expr_analyzer.unknown_symbols
 
     @property
     def solution(self) -> Solution:
         """
-        Return the solution produced by the expression analyzer.
+        :return: Solution object produced by the expression analyzer.
         """
         return self.expr_analyzer.solution
 
@@ -54,36 +60,40 @@ class GraphWrapper:
     def formatted_symbol_to_dependency(
         self
             ) -> dict[str, list[str]]:
-        """
-        Return the smallest formatted mapping of symbols to
-        their dependencies.
+        """Return the formatted symbol-to-dependency mapping.
+
+        Each key is a symbol represented as a string, and each value is a list
+        of its dependencies, also represented as strings. These dependencies
+        are required to calculate the solution expression. The list is empty
+        when a symbol has no dependencies.
         """
         return self.expr_analyzer.formatted_symbol_to_dependency
 
     @property
     def expr_analyzer(self) -> ExpressionAnalyzer:
         """
-        Return the expression analyzer for this graph wrapper.
+        :return: Expression analyzer object used for this graph wrapper.
         """
         return ExpressionAnalyzer(self.expr, self.known_symbols_map)
 
-    def update_known_symbols(
+    def known_symbols_setter(
         self,
         known_symbols_map: dict[sp.Symbol, np.ndarray]
             ) -> None:
-        """
-        Set new value for known symbols attribute.
+        """Set the known-symbols mapping.
+
+        :param known_symbols_map: The new mapping of known symbols to values.
         """
         self.known_symbols_map = known_symbols_map
 
-    def get_symbol_to_substitution(self) -> dict[sp.Symbol, np.ndarray]:
+    def get_symbol_to_values(self) -> dict[sp.Symbol, np.ndarray]:
         """
-        Substitute and simplify all solutions for the object expression
+        Return symbol to value property adding exceptions for limit cases
+        of use.
 
         :raises RuntimeError: The graph object is not a DAG
         :raises RuntimeError: A general error in the substitution process
-        :return: A map where the key is a new solved symbol
-        and the value is an ndarray with all solutions
+        :return: A mapping from symbols to their possible values.
         """
         if not self.is_dag:
             raise RuntimeError("Cannot solve a non-DAG.")
@@ -99,8 +109,10 @@ class GraphWrapper:
     @property
     def symbol_to_values(self) -> dict[sp.Symbol, np.ndarray]:
         """
-        A map where the key is a solved symbol and the value is
-        an array of SymPy expressions providing the solution.
+        :return: A map where the key is a solved SymPy symbol
+            and its value is a vector of SymPy expressions
+            substituted which numerical value satisfy
+            the general solution in its isolated original expression.
         """
         symbol_to_substitution = {}
         for symbol, solutions in self.solution.symbol_to_solutions.items():
@@ -122,12 +134,11 @@ class GraphWrapper:
         return symbol_to_substitution
 
     def _calc_substitutions(self, solution_expr) -> np.flatiter:
-        """
-        Calculate all the possible substitutions for the given solution
-        expression based at the known symbols value.
+        """Calculate substitutions for a solution expression.
 
-        :param solution_expr: Solution expression for all the substitutions.
-        :return: A NumPy Flatiter that contains inside all substitutions found.
+        :param solution_expr: The solution expression to substitute values
+            into.
+        :return: A NumPy flat iterator containing all calculated substitutions.
         """
         dependencies \
             = list(self.solution.solution_to_dependencies[solution_expr])

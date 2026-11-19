@@ -8,6 +8,12 @@ class TypeNotExpected(TypeError):
         current_value: Any,
         expected_type: type
     ) -> None:
+        """Raise a TypeError describing a value with an unexpected type.
+
+        :param current_value_name: The name associated with the current value.
+        :param current_value: The value whose type is unexpected.
+        :param expected_type: The type expected for the value.
+        """
         self.current_value = current_value
         self.expected_type = expected_type
         self.current_value_type = type(current_value)

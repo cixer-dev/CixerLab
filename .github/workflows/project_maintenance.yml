@@ -16,8 +16,8 @@ jobs:
     permissions:
       contents: write
     outputs:
-      can_compare: ${{ steps.prepare.outputs.can_compare }}
-      comparison_exit_code: ${{ steps.compare_versions.outputs.comparison_exit_code }}
+      continue_release_steps: ${{ steps.prepare.outputs.continue_release_steps }}
+      comparison_exit_code: ${{ steps.manual_result.outputs.comparison_exit_code || steps.compare_versions.outputs.comparison_exit_code }}
       tested_correctly: ${{ steps.tests.outputs.tested_correctly }}
       wheel_built: ${{ steps.build_wheel.outputs.wheel_built }}
 
@@ -41,22 +41,28 @@ jobs:
             exit 1
           fi
 
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            echo "Manual run: simulating version-comparator exit code 4."
+            echo "continue_release_steps=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
           if ! git rev-parse HEAD^ >/dev/null 2>&1; then
             echo "There is no previous commit to compare."
-            echo "can_compare=false" >> "$GITHUB_OUTPUT"
+            echo "continue_release_steps=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
 
           if ! git cat-file -e "HEAD^:pyproject.toml" 2>/dev/null; then
             echo "The previous commit did not contain pyproject.toml."
-            echo "can_compare=false" >> "$GITHUB_OUTPUT"
+            echo "continue_release_steps=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
 
           git show HEAD^:pyproject.toml > "$previous_pyproject_path"
 
           {
-            echo "can_compare=true"
+            echo "continue_release_steps=true"
             echo "previous_pyproject_path=$previous_pyproject_path"
             echo "current_pyproject_path=$current_pyproject_path"
           } >> "$GITHUB_OUTPUT"
@@ -87,7 +93,11 @@ jobs:
 
       - name: Compare project versions
         id: compare_versions
-        if: steps.prepare.outputs.can_compare == 'true'
+        if: >-
+          ${{
+            github.event_name != 'workflow_dispatch' &&
+            steps.prepare.outputs.continue_release_steps == 'true'
+          }}
         shell: bash
         run: |
           set -uo pipefail
@@ -100,12 +110,21 @@ jobs:
           set -e
 
           echo "comparison_exit_code=$comparison_exit_code" >> "$GITHUB_OUTPUT"
+
+      - name: Set manual comparison result
+        id: manual_result
+        if: github.event_name == 'workflow_dispatch'
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          echo "comparison_exit_code=4" >> "$GITHUB_OUTPUT"
+
       - name: Build the project wheel
         id: build_wheel
         if: >-
           ${{
-            steps.prepare.outputs.can_compare == 'true' &&
-            steps.compare_versions.outputs.comparison_exit_code != '5'
+            steps.prepare.outputs.continue_release_steps == 'true' &&
+            (steps.manual_result.outputs.comparison_exit_code || steps.compare_versions.outputs.comparison_exit_code) != '5'
           }}
         shell: bash
         run: |
@@ -132,9 +151,9 @@ jobs:
       - name: Update requirements.txt
         if: >-
           ${{
-            steps.prepare.outputs.can_compare == 'true' &&
-            steps.compare_versions.outputs.comparison_exit_code != '4' &&
-            steps.compare_versions.outputs.comparison_exit_code != '5'
+            steps.prepare.outputs.continue_release_steps == 'true' &&
+            (steps.manual_result.outputs.comparison_exit_code || steps.compare_versions.outputs.comparison_exit_code) != '4' &&
+            (steps.manual_result.outputs.comparison_exit_code || steps.compare_versions.outputs.comparison_exit_code) != '5'
           }}
         shell: bash
         run: |
@@ -144,9 +163,9 @@ jobs:
       - name: Commit requirements.txt
         if: >-
           ${{
-            steps.prepare.outputs.can_compare == 'true' &&
-            steps.compare_versions.outputs.comparison_exit_code != '4' &&
-            steps.compare_versions.outputs.comparison_exit_code != '5'
+            steps.prepare.outputs.continue_release_steps == 'true' &&
+            (steps.manual_result.outputs.comparison_exit_code || steps.compare_versions.outputs.comparison_exit_code) != '4' &&
+            (steps.manual_result.outputs.comparison_exit_code || steps.compare_versions.outputs.comparison_exit_code) != '5'
           }}
         shell: bash
         run: |
@@ -180,7 +199,7 @@ jobs:
     if: >-
       ${{
         github.ref == 'refs/heads/main' &&
-        needs.update_release.outputs.can_compare == 'true' &&
+        needs.update_release.outputs.continue_release_steps == 'true' &&
         needs.update_release.outputs.comparison_exit_code != '5' &&
         needs.update_release.outputs.wheel_built == 'true'
       }}

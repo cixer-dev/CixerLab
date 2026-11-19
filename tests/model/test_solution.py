@@ -1,9 +1,9 @@
 import pytest
 import sympy as sp
 
-from src.cixerlab.model.instancer_graph.graph_wrapper.expr_logic.solution \
+from src.cixerlab.model.solution \
     import Solution
-from tests.model.instancer_graph.graph_wrapper.expr_logic.solution_data \
+from tests.model.solution_data \
     import SolutionData
 
 

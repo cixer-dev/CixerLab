@@ -10,9 +10,9 @@ Researchers, software developers, and technology enthusiasts may also use this p
 
 # How to Get This Project
 
-## Building from Source
+## From Git
 
-To build the project from source, follow these steps:
+To build the project from Git, follow these steps:
 
 1. Create a directory for the project and open it in your terminal.
 

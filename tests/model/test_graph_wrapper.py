@@ -2,13 +2,10 @@ import pytest
 import sympy as sp
 import numpy as np
 
-from tests.model.instancer_graph.graph_wrapper.graph_data import \
-    GraphData
-from src.cixerlab.model.instancer_graph.graph_wrapper.main import GraphWrapper
-from src.cixerlab.model.instancer_graph.graph_wrapper.expr_logic.solution \
-    import Solution
-from src.cixerlab.model.instancer_graph.graph_wrapper.expr_logic.expr_analyzer \
-    import ExpressionAnalyzer
+from tests.model.graph_data import GraphData
+from src.cixerlab.model.graph_wrapper import GraphWrapper
+from src.cixerlab.model.solution import Solution
+from src.cixerlab.model.expr_analyzer import ExpressionAnalyzer
 
 
 @pytest.fixture()
@@ -115,14 +112,14 @@ class TestGraphWrapper:
 
     def test_update_known_symbols(self, data: GraphData):
         """Check that the graph updates its known symbols correctly."""
-        self.graph.update_known_symbols(data.update_test_known_symbols)
+        self.graph.known_symbols_setter(data.update_test_known_symbols)
         assert data.update_test_known_symbols == self.graph.known_symbols_map
 
     def test_get_symbol_to_substitution_prop(self, data: GraphData):
         """Check substitutions returned by the graph's getter."""
         if data.symbol_to_values:
             for symbol, values in data.symbol_to_values.items():
-                graph_symbol_to_subs = self.graph.get_symbol_to_substitution()
+                graph_symbol_to_subs = self.graph.get_symbol_to_values()
                 assert np.array_equiv(graph_symbol_to_subs[symbol], values)
 
     def test_symbol_to_substitution_prop(self, data: GraphData):
