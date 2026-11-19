@@ -19,7 +19,7 @@ class GraphWrapper:
         :param expr: The SymPy expression that represents the program.
         :param known_symbols_map: A mapping whose keys are SymPy symbols and
             whose values are vectors with possible values. These
-            values must be compatible with SymPy's solve function and may
+            values must be compatible with SymPy's subs method and may
             be Python primitives, NumPy values, or SymPy values.
         """
         self.expr = expr

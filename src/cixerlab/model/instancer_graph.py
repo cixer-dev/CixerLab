@@ -14,11 +14,11 @@ class InstancerGraph:
     def __init__(
         self,
         known_symbols_map: dict[sp.Symbol, np.ndarray],
-        expressions: Iterable[sp.Expr]
+        expressions: set[sp.Expr]
     ):
         """Initialize the graph with known symbol values and expressions.
 
-        :param expressions: An iterable of SymPy expressions.
+        :param expressions: A set of SymPy expressions.
         :param known_symbols_map: A mapping whose keys are SymPy symbols and
             whose values are vectors of possible values. These
             values must be compatible with SymPy's solve function and may be

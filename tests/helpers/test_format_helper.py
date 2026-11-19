@@ -16,53 +16,53 @@ a, b, c, d, e, x, x_0 = sp.symbols("a b c d e x x_0")
     "exprs, expected",
     [
         (
-            (
+            {
                 "a**2 + b**2 - c**2",
                 "c + d - e/2"
-            ),
-            (
+            },
+            {
                 a**2 + b**2 - c**2,
                 c + d - e * sp.Rational(1, 2)
-            ),
+            },
         ),
         (
-            (
+            {
                 "d*x_0 - 50",
                 "d - x_0 - 350"
-            ),
-            (
+            },
+            {
                 d * x_0 - 50,
                 d - x_0 - 350
-            ),
+            },
         ),
         (
-            (
+            {
                 "1/2 * x**2",
                 "3*x**(1/2)"
-            ),
-            (
+            },
+            {
                 sp.Rational(1, 2) * x**2,
                 3 * x**sp.Rational(1, 2)
-            ),
+            },
         ),
         (
-            (
+            {
                 "sin(x/2) - 2**x",
                 "2 - x"
-            ),
-            (
+            },
+            {
                 sp.sin(x * sp.Rational(1, 2)) - 2**x, 2 - x
-            ),
+            },
         ),
         (
-            (
+            {
                 "log(x) + cos(x)",
                 "sqrt(a**2 + b**2)"
-            ),
-            (
+            },
+            {
                 sp.log(x) + sp.cos(x),  # type: ignore
                 sp.sqrt(a**2 + b**2)
-            ),
+            },
         ),
     ],
 )

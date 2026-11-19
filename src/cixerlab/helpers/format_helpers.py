@@ -11,20 +11,20 @@ MathematicalExpressionLike: TypeAlias = str | int | sp.Expr
 
 def format_math_exprs(
     exprs: Iterable[MathematicalExpressionLike]
-        ) -> tuple[sp.Expr]:
+        ) -> set[sp.Expr]:
     """Format mathematical expressions as SymPy expressions.
 
     :param exprs: Expressions to format.
-    :returns: A tuple that contains the formatted expressions.
+    :returns: A set that contains the formatted expressions.
     """
-    formatted_exprs = []
+    formatted_exprs = set()
     for expr in exprs:
         if isinstance(expr, sp.Expr):
-            formatted_exprs.append(expr)
+            formatted_exprs.add(expr)
         else:
             formatted_expr = sp.parse_expr(str(expr))
-            formatted_exprs.append(formatted_expr)
-    return tuple(formatted_exprs)
+            formatted_exprs.add(formatted_expr)
+    return formatted_exprs
 
 
 def format_known_symbol_map(
