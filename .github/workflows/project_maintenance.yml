@@ -140,14 +140,6 @@ jobs:
             exit 1
           fi
 
-      - name: Upload wheel artifact
-        if: steps.build_wheel.outcome == 'success'
-        uses: actions/upload-artifact@v7
-        with:
-          name: wheel-release
-          path: dist/*.whl
-          if-no-files-found: error
-
       - name: Update requirements.txt
         if: >-
           ${{
@@ -191,32 +183,14 @@ jobs:
           git commit -m "Update requirements.txt [skip ci]"
           git push
 
-  publish_release:
-    name: Publish GitHub release
-    runs-on: ubuntu-latest
-    needs:
-      - update_release
-    if: >-
-      ${{
-        github.ref == 'refs/heads/main' &&
-        needs.update_release.outputs.continue_release_steps == 'true' &&
-        needs.update_release.outputs.comparison_exit_code != '5' &&
-        needs.update_release.outputs.wheel_built == 'true'
-      }}
-    permissions:
-      contents: write
-
-    steps:
-      - name: Check out the repository
-        uses: actions/checkout@v5
-
-      - name: Download wheel artifact
-        uses: actions/download-artifact@v8
-        with:
-          name: wheel-release
-          path: dist
-
-      - name: Publish project release
+      - name: Publish GitHub release
+        if: >-
+          ${{
+            github.ref == 'refs/heads/main' &&
+            steps.prepare.outputs.continue_release_steps == 'true' &&
+            (steps.manual_result.outputs.comparison_exit_code || steps.compare_versions.outputs.comparison_exit_code) != '5' &&
+            steps.build_wheel.outputs.wheel_built == 'true'
+          }}
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
