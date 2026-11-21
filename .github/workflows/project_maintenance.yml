@@ -5,19 +5,28 @@ on:
   push:
     branches:
       - main
+  release:
+    types:
+      - published
 
 permissions:
   contents: read
 
 jobs:
   update_release:
-    name: Test, build wheel, and update requirements
+    name: Test, build wheel, and publish release
     runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/cixerlab/
     permissions:
       contents: write
+      id-token: write
     outputs:
       continue_release_steps: ${{ steps.prepare.outputs.continue_release_steps }}
-      comparison_exit_code: ${{ steps.manual_result.outputs.comparison_exit_code || steps.compare_versions.outputs.comparison_exit_code }}
+      current_version: ${{ steps.determinate_versions.outputs.current_version }}
+      previous_version: ${{ steps.determinate_versions.outputs.previous_version }}
+      version_changed: ${{ steps.compare_versions.outputs.version_changed }}
       tested_correctly: ${{ steps.tests.outputs.tested_correctly }}
       wheel_built: ${{ steps.build_wheel.outputs.wheel_built }}
 
@@ -36,36 +45,26 @@ jobs:
           current_pyproject_path="$GITHUB_WORKSPACE/pyproject.toml"
           previous_pyproject_path="$RUNNER_TEMP/previous-pyproject.toml"
 
-          if [[ ! -f "$current_pyproject_path" ]]; then
-            echo "The current commit does not contain pyproject.toml."
-            exit 1
-          fi
-
           if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
-            echo "Manual run: simulating version-comparator exit code 4."
-            echo "continue_release_steps=true" >> "$GITHUB_OUTPUT"
+            {
+              echo "continue_release_steps=true"
+              echo "previous_pyproject_path=$current_pyproject_path"
+              echo "current_pyproject_path=$current_pyproject_path"
+            } >> "$GITHUB_OUTPUT"
             exit 0
           fi
 
-          if ! git rev-parse HEAD^ >/dev/null 2>&1; then
-            echo "There is no previous commit to compare."
+          if bash "$GITHUB_WORKSPACE/github_scripts/copy_previous_pyproject.sh" \
+            "HEAD^:pyproject.toml" \
+            "$previous_pyproject_path"; then
+            {
+              echo "continue_release_steps=true"
+              echo "previous_pyproject_path=$previous_pyproject_path"
+              echo "current_pyproject_path=$current_pyproject_path"
+            } >> "$GITHUB_OUTPUT"
+          else
             echo "continue_release_steps=false" >> "$GITHUB_OUTPUT"
-            exit 0
           fi
-
-          if ! git cat-file -e "HEAD^:pyproject.toml" 2>/dev/null; then
-            echo "The previous commit did not contain pyproject.toml."
-            echo "continue_release_steps=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-
-          git show HEAD^:pyproject.toml > "$previous_pyproject_path"
-
-          {
-            echo "continue_release_steps=true"
-            echo "previous_pyproject_path=$previous_pyproject_path"
-            echo "current_pyproject_path=$current_pyproject_path"
-          } >> "$GITHUB_OUTPUT"
 
       - name: Set up Python
         uses: actions/setup-python@v6
@@ -91,48 +90,51 @@ jobs:
             exit 1
           fi
 
-      - name: Compare project versions
-        id: compare_versions
-        if: >-
-          ${{
-            github.event_name != 'workflow_dispatch' &&
-            steps.prepare.outputs.continue_release_steps == 'true'
-          }}
-        shell: bash
-        run: |
-          set -uo pipefail
-
-          set +e
-          poetry run python -m github_scripts.project_version_comparator.main \
-            "$RUNNER_TEMP/previous-pyproject.toml" \
-            "$GITHUB_WORKSPACE/pyproject.toml"
-          comparison_exit_code=$?
-          set -e
-
-          echo "comparison_exit_code=$comparison_exit_code" >> "$GITHUB_OUTPUT"
-
-      - name: Set manual comparison result
-        id: manual_result
-        if: github.event_name == 'workflow_dispatch'
+      - name: Determine current and previous versions
+        id: determinate_versions
+        if: steps.prepare.outputs.continue_release_steps == 'true'
+        env:
+          PREVIOUS_PYPROJECT_PATH: ${{ steps.prepare.outputs.previous_pyproject_path }}
+          CURRENT_PYPROJECT_PATH: ${{ steps.prepare.outputs.current_pyproject_path }}
         shell: bash
         run: |
           set -Eeuo pipefail
-          echo "comparison_exit_code=4" >> "$GITHUB_OUTPUT"
+
+          poetry run python -m github_scripts.project_version_analyzer.main \
+            "$PREVIOUS_PYPROJECT_PATH" \
+            "$CURRENT_PYPROJECT_PATH"
+
+      - name: Compare previous and current versions
+        id: compare_versions
+        if: steps.prepare.outputs.continue_release_steps == 'true'
+        env:
+          CURRENT_VERSION: ${{ steps.determinate_versions.outputs.current_version }}
+          PREVIOUS_VERSION: ${{ steps.determinate_versions.outputs.previous_version }}
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ||
+                "$CURRENT_VERSION" != "$PREVIOUS_VERSION" ]]; then
+            echo "version_changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "version_changed=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Build the project wheel
         id: build_wheel
         if: >-
           ${{
             steps.prepare.outputs.continue_release_steps == 'true' &&
-            (steps.manual_result.outputs.comparison_exit_code || steps.compare_versions.outputs.comparison_exit_code) != '5'
+            steps.compare_versions.outputs.version_changed == 'true'
           }}
         shell: bash
         run: |
           set -Eeuo pipefail
 
           if bash github_scripts/build_wheel.sh &&
-             find dist -maxdepth 1 -type f -name '*.whl' -print -quit |
-               grep -q .; then
+            find dist -maxdepth 1 -type f -name '*.whl' -print -quit |
+              grep -q .; then
             echo "wheel_built=true" >> "$GITHUB_OUTPUT"
           else
             echo "wheel_built=false" >> "$GITHUB_OUTPUT"
@@ -143,9 +145,9 @@ jobs:
       - name: Update requirements.txt
         if: >-
           ${{
+            github.event_name == 'push' &&
             steps.prepare.outputs.continue_release_steps == 'true' &&
-            (steps.manual_result.outputs.comparison_exit_code || steps.compare_versions.outputs.comparison_exit_code) != '4' &&
-            (steps.manual_result.outputs.comparison_exit_code || steps.compare_versions.outputs.comparison_exit_code) != '5'
+            steps.compare_versions.outputs.version_changed == 'true'
           }}
         shell: bash
         run: |
@@ -155,9 +157,9 @@ jobs:
       - name: Commit requirements.txt
         if: >-
           ${{
+            github.event_name == 'push' &&
             steps.prepare.outputs.continue_release_steps == 'true' &&
-            (steps.manual_result.outputs.comparison_exit_code || steps.compare_versions.outputs.comparison_exit_code) != '4' &&
-            (steps.manual_result.outputs.comparison_exit_code || steps.compare_versions.outputs.comparison_exit_code) != '5'
+            steps.compare_versions.outputs.version_changed == 'true'
           }}
         shell: bash
         run: |
@@ -180,22 +182,29 @@ jobs:
             exit 0
           fi
 
-          git commit -m "Update requirements.txt [skip ci]"
+          git commit -m "Update requirements.txt"
           git push
 
-      - name: Publish GitHub release
+      - name: Publish wheel to GitHub Release
         if: >-
           ${{
-            github.ref == 'refs/heads/main' &&
             steps.prepare.outputs.continue_release_steps == 'true' &&
-            (steps.manual_result.outputs.comparison_exit_code || steps.compare_versions.outputs.comparison_exit_code) != '5' &&
+            steps.compare_versions.outputs.version_changed == 'true' &&
             steps.build_wheel.outputs.wheel_built == 'true'
           }}
         env:
           GH_TOKEN: ${{ github.token }}
+          PROJECT_VERSION: ${{ steps.determinate_versions.outputs.current_version }}
+          EVENT_RELEASE_TAG: ${{ github.event.release.tag_name }}
         shell: bash
         run: |
           set -Eeuo pipefail
+
+          if [[ -n "$EVENT_RELEASE_TAG" ]]; then
+            release_tag="$EVENT_RELEASE_TAG"
+          else
+            release_tag="v${PROJECT_VERSION}"
+          fi
 
           mapfile -t wheel_files < <(
             find dist -maxdepth 1 -type f -name '*.whl' -print
@@ -206,30 +215,65 @@ jobs:
             exit 1
           fi
 
-          version="$(
-            python -c '
-          import tomllib
-          from pathlib import Path
-
-          project = tomllib.loads(Path("pyproject.toml").read_text())
-          version = project.get("project", {}).get("version")
-          if version is None:
-              version = project.get("tool", {}).get("poetry", {}).get("version")
-          if not version:
-              raise SystemExit("Could not determine the project version.")
-          print(version)
-          '
-          )"
-
-          tag="v${version}"
           wheel_file="${wheel_files[0]}"
 
-          if gh release view "$tag" >/dev/null 2>&1; then
-            echo "Release $tag already exists. Replacing its wheel asset."
-            gh release upload "$tag" "$wheel_file" --clobber
+          if gh release upload "$release_tag" "$wheel_file" --clobber; then
+            echo "Uploaded or replaced the wheel asset for release $release_tag."
           else
-            echo "Creating GitHub release $tag."
-            gh release create "$tag" "$wheel_file" \
-              --title "CixerLab v${version}" \
+            echo "Could not upload to release $release_tag; trying to create it."
+
+            gh release create "$release_tag" "$wheel_file" \
+              --title "CixerLab v${PROJECT_VERSION}" \
               --generate-notes
           fi
+
+      - name: Check whether the current version already exists on PyPI
+        id: check_pypi
+        if: >-
+          ${{
+            github.event_name != 'release' &&
+            steps.prepare.outputs.continue_release_steps == 'true' &&
+            steps.compare_versions.outputs.version_changed == 'true' &&
+            steps.build_wheel.outputs.wheel_built == 'true'
+          }}
+        env:
+          PROJECT_VERSION: ${{ steps.determinate_versions.outputs.current_version }}
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+
+          response_file="$RUNNER_TEMP/pypi-version.json"
+          http_status="$(
+            curl \
+              --silent \
+              --show-error \
+              --output "$response_file" \
+              --write-out '%{http_code}' \
+              "https://pypi.org/pypi/cixerlab/${PROJECT_VERSION}/json"
+          )"
+
+          case "$http_status" in
+            200)
+              echo "::error::Version ${PROJECT_VERSION} already exists on PyPI; refusing to publish it again."
+              exit 1
+              ;;
+            404)
+              echo "Version ${PROJECT_VERSION} does not exist on PyPI; publication may proceed."
+              ;;
+            *)
+              echo "::error::PyPI version check failed with HTTP status ${http_status}."
+              cat "$response_file"
+              exit 1
+              ;;
+          esac
+
+      - name: Publish distribution to PyPI
+        if: >-
+          ${{
+            github.event_name != 'release' &&
+            steps.prepare.outputs.continue_release_steps == 'true' &&
+            steps.compare_versions.outputs.version_changed == 'true' &&
+            steps.build_wheel.outputs.wheel_built == 'true' &&
+            steps.check_pypi.outcome == 'success'
+          }}
+        uses: pypa/gh-action-pypi-publish@release/v1
