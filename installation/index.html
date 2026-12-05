@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Installation - CixerLab</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../assets/_mkdocstrings.css" rel="stylesheet" />
+        <link href="../assets/notes.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Installation";
+        var mkdocs_page_input_path = "installation.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> CixerLab
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Installation</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#installation-with-poetry">Installation with Poetry</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#installation-from-pypi">Installation from PyPI</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#installation-from-git-with-poetry">Installation from Git with Poetry</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#installation-from-a-github-release-with-poetry">Installation from a GitHub release with Poetry</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#other-python-environment-managers">Other Python environment managers</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#installation-from-pypi-with-another-python-environment-manager">Installation from PyPI with another Python environment manager</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#general-installation-from-git">General installation from Git</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mathematical_logic/">Mathematical Core</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tech_stack/">Tech Stack</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../api/">API Reference</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">CixerLab</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Installation</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="installation">Installation</h1>
+<p>This section explains the most common ways to install the CixerLab package in a Python environment. The most recommended option for a usual installation of CixerLab as a dependency is unpacking it from PyPI. Alternative installation methods are included in case the primary methods fail.</p>
+<blockquote>
+<p><strong>Note:</strong> For internal development, installing the project from GitHub is recommended with Poetry to help avoid dependency compatibility issues.</p>
+</blockquote>
+<h2 id="installation-with-poetry">Installation with Poetry</h2>
+<h3 id="installation-from-pypi">Installation from PyPI</h3>
+<ol>
+<li>Ensure that Python is installed on your machine.</li>
+<li>Install Poetry if you do not already have it. See the <a href="https://python-poetry.org/docs/#installation">official Poetry installation guide</a>.</li>
+<li>Create a new Poetry project or open an existing one. For guidance, see <a href="https://python-poetry.org/docs/basic-usage/">Poetry’s basic usage documentation</a>.</li>
+<li>From the project directory, run:</li>
+</ol>
+<pre><code class="language-bash">poetry add cixerlab
+</code></pre>
+<h3 id="installation-from-git-with-poetry">Installation from Git with Poetry</h3>
+<ol>
+<li>Create a directory for the project and open it in your terminal.</li>
+<li>Clone this repository into the directory:</li>
+</ol>
+<pre><code class="language-bash">git clone https://github.com/cixer-dev/CixerLab.git
+</code></pre>
+<ol>
+<li>Change to the repository directory.</li>
+<li>Install Poetry if you do not already have it. See the <a href="https://python-poetry.org/docs/#installation">official Poetry installation guide</a>.</li>
+<li>Install the project and its dependencies in a Poetry-managed virtual environment:</li>
+</ol>
+<pre><code class="language-bash">poetry install
+</code></pre>
+<h3 id="installation-from-a-github-release-with-poetry">Installation from a GitHub release with Poetry</h3>
+<ol>
+<li>Download the latest project wheel from the <a href="https://github.com/cixer-dev/CixerLab/releases">CixerLab releases page</a>.</li>
+<li>Create or open a Poetry project and install Poetry if you have not already done so. See the <a href="https://python-poetry.org/docs/#installation">official Poetry installation guide</a>.</li>
+<li>From the Poetry project directory, run the following command, replacing the path with the location of the downloaded wheel:</li>
+</ol>
+<pre><code class="language-bash">poetry add /path/to/downloaded-wheel.whl
+</code></pre>
+<h2 id="other-python-environment-managers">Other Python environment managers</h2>
+<h3 id="installation-from-pypi-with-another-python-environment-manager">Installation from PyPI with another Python environment manager</h3>
+<ol>
+<li>Check your chosen Python environment manager’s documentation to confirm that it supports installing packages from PyPI. Examples include <code>venv</code> or <code>virtualenv</code> with pip, <code>Pipenv</code>, <code>uv</code>, and <code>Conda</code> environments using pip for packages from PyPI.</li>
+<li>Activate the target environment, if needed. If it supports pip, run:</li>
+</ol>
+<pre><code class="language-bash">python -m pip install cixerlab
+</code></pre>
+<p>If your environment manager uses a specific command for installing packages, consult its documentation and use that command to install the package named <code>cixerlab</code>.</p>
+<h3 id="general-installation-from-git">General installation from Git</h3>
+<ol>
+<li>Create a directory for the project and open it in your terminal.</li>
+<li>Clone this repository into the directory:</li>
+</ol>
+<pre><code class="language-bash">git clone https://github.com/cixer-dev/CixerLab.git
+</code></pre>
+<ol>
+<li>Change to the repository directory.</li>
+<li>Create and activate a Python environment using your preferred Python environment manager, if you have not already done so.</li>
+<li>Install the project dependencies from <code>requirements.txt</code>, then install CixerLab from the repository:</li>
+</ol>
+<pre><code class="language-bash">python -m pip install -r requirements.txt --no-deps
+</code></pre>
+<blockquote>
+<p><strong>Warning:</strong> Use the <code>--no-deps</code> flag when installing from <code>requirements.txt</code> if that file contains the complete dependency set. This prevents pip from resolving those dependencies again, which is unnecessary and may cause conflicts.</p>
+</blockquote>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href=".." class="btn btn-neutral float-left" title="Home"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../mathematical_logic/" class="btn btn-neutral float-right" title="Mathematical Core">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href=".." style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../mathematical_logic/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../assets/mathjax.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

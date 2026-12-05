@@ -1,0 +1,4509 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>API Reference - CixerLab</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../assets/_mkdocstrings.css" rel="stylesheet" />
+        <link href="../assets/notes.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "API Reference";
+        var mkdocs_page_input_path = "api.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> CixerLab
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../installation/">Installation</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mathematical_logic/">Mathematical Core</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tech_stack/">Tech Stack</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">API Reference</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#cixerlab">cixerlab</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#cixerlab.helpers">helpers</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#cixerlab.helpers.debug_helper">debug_helper</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#cixerlab.helpers.debug_helper.print_attribute">print_attribute</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#cixerlab.helpers.debug_helper.print_attributes">print_attributes</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#cixerlab.helpers.errors_helper">errors_helper</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#cixerlab.helpers.errors_helper.TypeNotExpected">TypeNotExpected</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#cixerlab.helpers.format_helpers">format_helpers</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#cixerlab.helpers.format_helpers.MathematicalExpressionLike">MathematicalExpressionLike</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#cixerlab.helpers.format_helpers.SymbolLike">SymbolLike</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#cixerlab.helpers.format_helpers.format_known_symbol_map">format_known_symbol_map</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#cixerlab.helpers.format_helpers.format_math_exprs">format_math_exprs</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#cixerlab.helpers.format_helpers.format_to_symbol">format_to_symbol</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#cixerlab.helpers.format_helpers.format_to_value">format_to_value</a>
+    </li>
+        </ul>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#cixerlab.model">model</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#cixerlab.model.expr_analyzer">expr_analyzer</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#cixerlab.model.expr_analyzer.ExpressionAnalyzer">ExpressionAnalyzer</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#cixerlab.model.graph_wrapper">graph_wrapper</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#cixerlab.model.graph_wrapper.GraphWrapper">GraphWrapper</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#cixerlab.model.instancer_graph">instancer_graph</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#cixerlab.model.instancer_graph.InstancerGraph">InstancerGraph</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#cixerlab.model.solution">solution</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#cixerlab.model.solution.Solution">Solution</a>
+    </li>
+        </ul>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#cixerlab.wrappers">wrappers</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#cixerlab.wrappers.instancer_wrapper">instancer_wrapper</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#cixerlab.wrappers.instancer_wrapper.MathematicalExpressionLike">MathematicalExpressionLike</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#cixerlab.wrappers.instancer_wrapper.SymbolLike">SymbolLike</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#cixerlab.wrappers.instancer_wrapper.InstancerWrapper">InstancerWrapper</a>
+    </li>
+        </ul>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">CixerLab</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">API Reference</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="cixerlab-api-reference">CixerLab API Reference</h1>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="cixerlab"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<h2 id="cixerlab.helpers" class="doc doc-heading">
+            <code>helpers</code>
+
+
+</h2>
+
+    <div class="doc doc-contents ">
+
+        <p>This module contains modules with standalone functions that serve as
+utilities for the program but are not directly involved in implementing
+its main logic.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<h3 id="cixerlab.helpers.debug_helper" class="doc doc-heading">
+            <code>debug_helper</code>
+
+
+</h3>
+
+    <div class="doc doc-contents ">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="cixerlab.helpers.debug_helper.print_attribute" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">print_attribute</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span></code>
+
+</h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Print an attribute name, value, and type.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>name</code></b>
+                  (<code><span title="str">str</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>The attribute name.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>value</code></b>
+                  (<code><span title="typing.Any">Any</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>The attribute value.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/cixerlab/helpers/debug_helper.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">print_attribute</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Print an attribute name, value, and type.</span>
+
+<span class="sd">    :param name: The attribute name.</span>
+<span class="sd">    :param value: The attribute value.</span>
+<span class="sd">    """</span>
+    <span class="n">formatted_value_type</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span>
+    <span class="nb">print</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"[DEBUG] </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">:</span><span class="se">\n</span><span class="s2">"</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
+            <span class="sa">f</span><span class="s2">"Type: </span><span class="si">{</span><span class="n">formatted_value_type</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="cixerlab.helpers.debug_helper.print_attributes" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">print_attributes</span><span class="p">(</span><span class="n">names_to_values</span><span class="p">)</span></code>
+
+</h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Print multiple named attributes and their values.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>names_to_values</code></b>
+                  (<code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]</code>)
+              –
+              <div class="doc-md-description">
+                <p>A map where each key is
+the name associated with the value.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/cixerlab/helpers/debug_helper.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">print_attributes</span><span class="p">(</span>
+    <span class="n">names_to_values</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Print multiple named attributes and their values.</span>
+
+<span class="sd">    :param names_to_values: A map where each key is</span>
+<span class="sd">    the name associated with the value.</span>
+<span class="sd">    """</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">names_to_values</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">print_attribute</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-module">
+
+
+
+<h3 id="cixerlab.helpers.errors_helper" class="doc doc-heading">
+            <code>errors_helper</code>
+
+
+</h3>
+
+    <div class="doc doc-contents ">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h4 id="cixerlab.helpers.errors_helper.TypeNotExpected" class="doc doc-heading">
+            <code>TypeNotExpected</code>
+
+
+</h4>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="TypeError">TypeError</span></code></p>
+
+
+
+
+
+
+
+
+
+              <details class="quote">
+                <summary>Source code in <code>src/cixerlab/helpers/errors_helper.py</code></summary>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">TypeNotExpected</span><span class="p">(</span><span class="ne">TypeError</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">current_value_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">current_value</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+        <span class="n">expected_type</span><span class="p">:</span> <span class="nb">type</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Raise a TypeError describing a value with an unexpected type.</span>
+
+<span class="sd">        :param current_value_name: The name associated with the current value.</span>
+<span class="sd">        :param current_value: The value whose type is unexpected.</span>
+<span class="sd">        :param expected_type: The type expected for the value.</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">current_value</span> <span class="o">=</span> <span class="n">current_value</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">expected_type</span> <span class="o">=</span> <span class="n">expected_type</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">current_value_type</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">current_value</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">current_value_name</span> <span class="o">=</span> <span class="n">current_value_name</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">current_value_name</span><span class="si">!r}</span><span class="s2"> with value "</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">current_value</span><span class="si">!r}</span><span class="s2"> has an unexpected type.</span><span class="se">\n</span><span class="s2">"</span>
+            <span class="sa">f</span><span class="s2">"Current type: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">current_value_type</span><span class="si">!r}</span><span class="se">\n</span><span class="s2">"</span>
+            <span class="sa">f</span><span class="s2">"Expected type: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">expected_type</span><span class="si">!r}</span><span class="s2">."</span>
+            <span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h5 id="cixerlab.helpers.errors_helper.TypeNotExpected.current_value" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">current_value</span> <span class="o">=</span> <span class="n">current_value</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h5>
+
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h5 id="cixerlab.helpers.errors_helper.TypeNotExpected.current_value_name" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">current_value_name</span> <span class="o">=</span> <span class="n">current_value_name</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h5>
+
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h5 id="cixerlab.helpers.errors_helper.TypeNotExpected.current_value_type" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">current_value_type</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">current_value</span><span class="p">)</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h5>
+
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h5 id="cixerlab.helpers.errors_helper.TypeNotExpected.expected_type" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">expected_type</span> <span class="o">=</span> <span class="n">expected_type</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h5>
+
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h5 id="cixerlab.helpers.errors_helper.TypeNotExpected.__init__" class="doc doc-heading">
+            <code class="highlight language-python"><span class="fm">__init__</span><span class="p">(</span><span class="n">current_value_name</span><span class="p">,</span> <span class="n">current_value</span><span class="p">,</span> <span class="n">expected_type</span><span class="p">)</span></code>
+
+</h5>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Raise a TypeError describing a value with an unexpected type.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>current_value_name</code></b>
+                  (<code><span title="str">str</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>The name associated with the current value.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>current_value</code></b>
+                  (<code><span title="typing.Any">Any</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>The value whose type is unexpected.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>expected_type</code></b>
+                  (<code><span title="type">type</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>The type expected for the value.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/cixerlab/helpers/errors_helper.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+    <span class="bp">self</span><span class="p">,</span>
+    <span class="n">current_value_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">current_value</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+    <span class="n">expected_type</span><span class="p">:</span> <span class="nb">type</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Raise a TypeError describing a value with an unexpected type.</span>
+
+<span class="sd">    :param current_value_name: The name associated with the current value.</span>
+<span class="sd">    :param current_value: The value whose type is unexpected.</span>
+<span class="sd">    :param expected_type: The type expected for the value.</span>
+<span class="sd">    """</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">current_value</span> <span class="o">=</span> <span class="n">current_value</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">expected_type</span> <span class="o">=</span> <span class="n">expected_type</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">current_value_type</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">current_value</span><span class="p">)</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">current_value_name</span> <span class="o">=</span> <span class="n">current_value_name</span>
+    <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">current_value_name</span><span class="si">!r}</span><span class="s2"> with value "</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">current_value</span><span class="si">!r}</span><span class="s2"> has an unexpected type.</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="sa">f</span><span class="s2">"Current type: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">current_value_type</span><span class="si">!r}</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="sa">f</span><span class="s2">"Expected type: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">expected_type</span><span class="si">!r}</span><span class="s2">."</span>
+        <span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-module">
+
+
+
+<h3 id="cixerlab.helpers.format_helpers" class="doc doc-heading">
+            <code>format_helpers</code>
+
+
+</h3>
+
+    <div class="doc doc-contents ">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="cixerlab.helpers.format_helpers.MathematicalExpressionLike" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">MathematicalExpressionLike</span> <span class="o">=</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">sp</span><span class="o">.</span><span class="n">Expr</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+</h4>
+
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="cixerlab.helpers.format_helpers.SymbolLike" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">SymbolLike</span> <span class="o">=</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">sp</span><span class="o">.</span><span class="n">Symbol</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+</h4>
+
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="cixerlab.helpers.format_helpers.format_known_symbol_map" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">format_known_symbol_map</span><span class="p">(</span><span class="n">known_symbol_map</span><span class="p">)</span></code>
+
+</h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Format a mapping of symbols to their known values.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>known_symbol_map</code></b>
+                  (<code><span title="typing.MutableMapping">MutableMapping</span>[<a class="autorefs autorefs-internal" title="SymbolLike = str | sp.Symbol
+
+  
+      module-attribute
+   (cixerlab.helpers.format_helpers.SymbolLike)" href="#cixerlab.helpers.format_helpers.SymbolLike">SymbolLike</a>, <span title="typing.Iterable">Iterable</span>[<a class="autorefs autorefs-internal" title="MathematicalExpressionLike = str | int | sp.Expr
+
+  
+      module-attribute
+   (cixerlab.helpers.format_helpers.MathematicalExpressionLike)" href="#cixerlab.helpers.format_helpers.MathematicalExpressionLike">MathematicalExpressionLike</a>]]</code>)
+              –
+              <div class="doc-md-description">
+                <p>A mapping where each key is a SymbolLike
+object and its value is an iterable of possible values.
+The values are MathematicalExpressionLike objects.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code><span title="dict">dict</span>[<span title="sympy.Symbol">Symbol</span>, <span title="numpy.ndarray">ndarray</span>]</code>
+              –
+              <div class="doc-md-description">
+                <p>The formatted mapping.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/cixerlab/helpers/format_helpers.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">format_known_symbol_map</span><span class="p">(</span>
+    <span class="n">known_symbol_map</span><span class="p">:</span> <span class="n">MutableMapping</span><span class="p">[</span>
+        <span class="n">SymbolLike</span><span class="p">,</span>
+        <span class="n">Iterable</span><span class="p">[</span><span class="n">MathematicalExpressionLike</span><span class="p">]]</span>
+        <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="n">sp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Format a mapping of symbols to their known values.</span>
+
+<span class="sd">    :param known_symbol_map: A mapping where each key is a SymbolLike</span>
+<span class="sd">        object and its value is an iterable of possible values.</span>
+<span class="sd">        The values are MathematicalExpressionLike objects.</span>
+<span class="sd">    :returns: The formatted mapping.</span>
+<span class="sd">    """</span>
+    <span class="n">formatted_symbol_map</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">symbol</span><span class="p">,</span> <span class="n">values</span> <span class="ow">in</span> <span class="n">known_symbol_map</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">formatted_symbol</span> <span class="o">=</span> <span class="n">format_to_symbol</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span>
+        <span class="n">formatted_values</span> <span class="o">=</span> <span class="n">format_to_value</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+        <span class="n">formatted_symbol_map</span><span class="p">[</span><span class="n">formatted_symbol</span><span class="p">]</span> <span class="o">=</span> <span class="n">formatted_values</span>
+    <span class="k">return</span> <span class="n">formatted_symbol_map</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="cixerlab.helpers.format_helpers.format_math_exprs" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">format_math_exprs</span><span class="p">(</span><span class="n">exprs</span><span class="p">)</span></code>
+
+</h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Format mathematical expressions as SymPy expressions.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>exprs</code></b>
+                  (<code><span title="typing.Iterable">Iterable</span>[<a class="autorefs autorefs-internal" title="MathematicalExpressionLike = str | int | sp.Expr
+
+  
+      module-attribute
+   (cixerlab.helpers.format_helpers.MathematicalExpressionLike)" href="#cixerlab.helpers.format_helpers.MathematicalExpressionLike">MathematicalExpressionLike</a>]</code>)
+              –
+              <div class="doc-md-description">
+                <p>Expressions to format.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code><span title="set">set</span>[<span title="sympy.Expr">Expr</span>]</code>
+              –
+              <div class="doc-md-description">
+                <p>A set that contains the formatted expressions.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/cixerlab/helpers/format_helpers.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">format_math_exprs</span><span class="p">(</span>
+    <span class="n">exprs</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">MathematicalExpressionLike</span><span class="p">]</span>
+        <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">[</span><span class="n">sp</span><span class="o">.</span><span class="n">Expr</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Format mathematical expressions as SymPy expressions.</span>
+
+<span class="sd">    :param exprs: Expressions to format.</span>
+<span class="sd">    :returns: A set that contains the formatted expressions.</span>
+<span class="sd">    """</span>
+    <span class="n">formatted_exprs</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">expr</span> <span class="ow">in</span> <span class="n">exprs</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">Expr</span><span class="p">):</span>
+            <span class="n">formatted_exprs</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">expr</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">formatted_expr</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">parse_expr</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">expr</span><span class="p">))</span>
+            <span class="n">formatted_exprs</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">formatted_expr</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">formatted_exprs</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="cixerlab.helpers.format_helpers.format_to_symbol" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">format_to_symbol</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span></code>
+
+</h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Format a single symbol.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>symbol</code></b>
+                  (<code><a class="autorefs autorefs-internal" title="SymbolLike = str | sp.Symbol
+
+  
+      module-attribute
+   (cixerlab.helpers.format_helpers.SymbolLike)" href="#cixerlab.helpers.format_helpers.SymbolLike">SymbolLike</a></code>)
+              –
+              <div class="doc-md-description">
+                <p>A SymbolLike object.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code><span title="sympy.Symbol">Symbol</span></code>
+              –
+              <div class="doc-md-description">
+                <p>A formatted SymPy Symbol object.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Raises:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code>TypeNotExpected</code>
+              –
+              <div class="doc-md-description">
+                <p>If the provided symbol cannot be converted to a
+SymPy Symbol.</p>
+              </div>
+            </li>
+            <li>
+                  <code>TypeError</code>
+              –
+              <div class="doc-md-description">
+                <p>If the provided symbol is not an ASCII string.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/cixerlab/helpers/format_helpers.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span>
+<span class="normal">55</span>
+<span class="normal">56</span>
+<span class="normal">57</span>
+<span class="normal">58</span>
+<span class="normal">59</span>
+<span class="normal">60</span>
+<span class="normal">61</span>
+<span class="normal">62</span>
+<span class="normal">63</span>
+<span class="normal">64</span>
+<span class="normal">65</span>
+<span class="normal">66</span>
+<span class="normal">67</span>
+<span class="normal">68</span>
+<span class="normal">69</span>
+<span class="normal">70</span>
+<span class="normal">71</span>
+<span class="normal">72</span>
+<span class="normal">73</span>
+<span class="normal">74</span>
+<span class="normal">75</span>
+<span class="normal">76</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">format_to_symbol</span><span class="p">(</span><span class="n">symbol</span><span class="p">:</span> <span class="n">SymbolLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">sp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Format a single symbol.</span>
+
+<span class="sd">    :param symbol: A SymbolLike object.</span>
+<span class="sd">    :raises TypeNotExpected: If the provided symbol cannot be converted to a</span>
+<span class="sd">        SymPy Symbol.</span>
+<span class="sd">    :raises TypeError: If the provided symbol is not an ASCII string.</span>
+<span class="sd">    :return: A formatted SymPy Symbol object.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">symbol</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">symbol</span><span class="o">.</span><span class="n">isascii</span><span class="p">():</span>
+            <span class="n">formatted_symbol</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">formatted_symbol</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">):</span>
+                <span class="k">return</span> <span class="n">formatted_symbol</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">TypeNotExpected</span><span class="p">(</span>
+                    <span class="s2">"Formatted symbol"</span><span class="p">,</span>
+                    <span class="n">formatted_symbol</span><span class="p">,</span>
+                    <span class="n">sp</span><span class="o">.</span><span class="n">Symbol</span>
+                <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"The symbols need to be ASCII. "</span>
+                <span class="sa">f</span><span class="s2">"The introduced symbol </span><span class="si">{</span><span class="n">symbol</span><span class="si">}</span><span class="s2"> is not ASCII."</span>
+            <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">symbol</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="cixerlab.helpers.format_helpers.format_to_value" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">format_to_value</span><span class="p">(</span><span class="n">values</span><span class="p">)</span></code>
+
+</h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Format values as objects readable by SymPy.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>values</code></b>
+                  (<code><span title="typing.Iterable">Iterable</span>[<a class="autorefs autorefs-internal" title="MathematicalExpressionLike = str | int | sp.Expr
+
+  
+      module-attribute
+   (cixerlab.helpers.format_helpers.MathematicalExpressionLike)" href="#cixerlab.helpers.format_helpers.MathematicalExpressionLike">MathematicalExpressionLike</a>]</code>)
+              –
+              <div class="doc-md-description">
+                <p>A homogeneous iterable of MathematicalExpressionLike
+objects.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code><span title="numpy.ndarray">ndarray</span></code>
+              –
+              <div class="doc-md-description">
+                <p>A vector containing the values formatted as SymPy
+expressions.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/cixerlab/helpers/format_helpers.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">79</span>
+<span class="normal">80</span>
+<span class="normal">81</span>
+<span class="normal">82</span>
+<span class="normal">83</span>
+<span class="normal">84</span>
+<span class="normal">85</span>
+<span class="normal">86</span>
+<span class="normal">87</span>
+<span class="normal">88</span>
+<span class="normal">89</span>
+<span class="normal">90</span>
+<span class="normal">91</span>
+<span class="normal">92</span>
+<span class="normal">93</span>
+<span class="normal">94</span>
+<span class="normal">95</span>
+<span class="normal">96</span>
+<span class="normal">97</span>
+<span class="normal">98</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">format_to_value</span><span class="p">(</span>
+    <span class="n">values</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">MathematicalExpressionLike</span><span class="p">]</span>
+        <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Format values as objects readable by SymPy.</span>
+
+<span class="sd">    :param values: A homogeneous iterable of MathematicalExpressionLike</span>
+<span class="sd">        objects.</span>
+<span class="sd">    :return: A vector containing the values formatted as SymPy</span>
+<span class="sd">        expressions.</span>
+<span class="sd">    """</span>
+    <span class="n">formatted_values</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">val</span> <span class="ow">in</span> <span class="n">values</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">val</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">Expr</span><span class="p">):</span>
+            <span class="n">formatted_values</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">val</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+            <span class="n">formatted_values</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">parse_expr</span><span class="p">(</span><span class="n">val</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">formatted_values</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">parse_expr</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">val</span><span class="p">)))</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">formatted_values</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-module">
+
+
+
+<h2 id="cixerlab.model" class="doc doc-heading">
+            <code>model</code>
+
+
+</h2>
+
+    <div class="doc doc-contents ">
+
+        <p>This module contains the program’s core logic.
+Its modules perform the main mathematical operations and receive
+formatted data.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<h3 id="cixerlab.model.expr_analyzer" class="doc doc-heading">
+            <code>expr_analyzer</code>
+
+
+</h3>
+
+    <div class="doc doc-contents ">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h4 id="cixerlab.model.expr_analyzer.ExpressionAnalyzer" class="doc doc-heading">
+            <code>ExpressionAnalyzer</code>
+
+
+</h4>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Analyze and solve a mathematical expression represented by SymPy.</p>
+
+
+
+
+
+
+
+              <details class="quote">
+                <summary>Source code in <code>src/cixerlab/model/expr_analyzer.py</code></summary>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span>
+<span class="normal">55</span>
+<span class="normal">56</span>
+<span class="normal">57</span>
+<span class="normal">58</span>
+<span class="normal">59</span>
+<span class="normal">60</span>
+<span class="normal">61</span>
+<span class="normal">62</span>
+<span class="normal">63</span>
+<span class="normal">64</span>
+<span class="normal">65</span>
+<span class="normal">66</span>
+<span class="normal">67</span>
+<span class="normal">68</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">ExpressionAnalyzer</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Analyze and solve a mathematical expression represented by SymPy."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">expression</span><span class="p">:</span> <span class="n">sp</span><span class="o">.</span><span class="n">Expr</span><span class="p">,</span>
+        <span class="n">known_symbols_map</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">sp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Initialize an expression analyzer.</span>
+
+<span class="sd">        :param expression: The SymPy expression to analyze.</span>
+<span class="sd">        :param known_symbols_map: A mapping whose keys are known symbols and</span>
+<span class="sd">            whose values are vectors containing values compatible with SymPy</span>
+<span class="sd">            numbers.</span>
+<span class="sd">        """</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">expr</span> <span class="o">=</span> <span class="n">expression</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">known_symbols_map</span> <span class="o">=</span> <span class="n">known_symbols_map</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">known_symbols</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">known_symbols_map</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">unknown_symbols</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">[</span><span class="n">sp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        :return: A set with the symbols that do not have a defined value</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">symbols_in_expr</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">known_symbols</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">symbols_in_expr</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">[</span><span class="n">sp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        :return: A set that contains all symbols in the expression</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="nb">set</span><span class="p">([</span>
+            <span class="n">symbol</span>
+            <span class="k">for</span> <span class="n">symbol</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">expr</span><span class="o">.</span><span class="n">free_symbols</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">symbol</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">)])</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">solution</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Solution</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        :return: An instance of the Solution class initialized with</span>
+<span class="sd">        the known symbols.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="n">Solution</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">expr</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">known_symbols</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">formatted_symbol_to_dependency</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> \
+            <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        :return: A mapping where each key is a symbol and its value is a list</span>
+<span class="sd">            of dependencies. Each dependency is a string.</span>
+<span class="sd">        """</span>
+        <span class="n">formatted_symbol_to_dependency</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">symbol</span><span class="p">,</span> <span class="n">dependencies</span> <span class="ow">in</span> \
+                <span class="bp">self</span><span class="o">.</span><span class="n">solution</span><span class="o">.</span><span class="n">symbol_to_dependencies</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">symbol</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span>
+            <span class="n">dependencies</span> <span class="o">=</span> <span class="p">[</span>
+                <span class="nb">str</span><span class="p">(</span><span class="n">dep</span><span class="p">)</span> <span class="k">for</span> <span class="n">dep</span> <span class="ow">in</span> <span class="n">dependencies</span> <span class="k">if</span> <span class="n">dep</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">unknown_symbols</span>
+            <span class="p">]</span>
+            <span class="n">formatted_symbol_to_dependency</span><span class="p">[</span><span class="n">symbol</span><span class="p">]</span> <span class="o">=</span> <span class="n">dependencies</span>
+        <span class="k">return</span> <span class="n">formatted_symbol_to_dependency</span>
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h5 id="cixerlab.model.expr_analyzer.ExpressionAnalyzer.expr" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">expr</span> <span class="o">=</span> <span class="n">expression</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h5>
+
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h5 id="cixerlab.model.expr_analyzer.ExpressionAnalyzer.formatted_symbol_to_dependency" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">formatted_symbol_to_dependency</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h5>
+
+
+    <div class="doc doc-contents ">
+
+        
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="list">list</span>[<span title="str">str</span>]]</code>
+              –
+              <div class="doc-md-description">
+                <p>A mapping where each key is a symbol and its value is a list
+of dependencies. Each dependency is a string.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h5 id="cixerlab.model.expr_analyzer.ExpressionAnalyzer.known_symbols" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">known_symbols</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">known_symbols_map</span><span class="p">)</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h5>
+
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h5 id="cixerlab.model.expr_analyzer.ExpressionAnalyzer.known_symbols_map" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">known_symbols_map</span> <span class="o">=</span> <span class="n">known_symbols_map</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h5>
+
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h5 id="cixerlab.model.expr_analyzer.ExpressionAnalyzer.solution" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">solution</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h5>
+
+
+    <div class="doc doc-contents ">
+
+        
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code><span title="src.cixerlab.model.solution.Solution">Solution</span></code>
+              –
+              <div class="doc-md-description">
+                <p>An instance of the Solution class initialized with
+the known symbols.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h5 id="cixerlab.model.expr_analyzer.ExpressionAnalyzer.symbols_in_expr" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">symbols_in_expr</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h5>
+
+
+    <div class="doc doc-contents ">
+
+        
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code><span title="set">set</span>[<span title="sympy.Symbol">Symbol</span>]</code>
+              –
+              <div class="doc-md-description">
+                <p>A set that contains all symbols in the expression</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h5 id="cixerlab.model.expr_analyzer.ExpressionAnalyzer.unknown_symbols" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">unknown_symbols</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h5>
+
+
+    <div class="doc doc-contents ">
+
+        
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code><span title="set">set</span>[<span title="sympy.Symbol">Symbol</span>]</code>
+              –
+              <div class="doc-md-description">
+                <p>A set with the symbols that do not have a defined value</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h5 id="cixerlab.model.expr_analyzer.ExpressionAnalyzer.__init__" class="doc doc-heading">
+            <code class="highlight language-python"><span class="fm">__init__</span><span class="p">(</span><span class="n">expression</span><span class="p">,</span> <span class="n">known_symbols_map</span><span class="p">)</span></code>
+
+</h5>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Initialize an expression analyzer.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>expression</code></b>
+                  (<code><span title="sympy.Expr">Expr</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>The SymPy expression to analyze.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>known_symbols_map</code></b>
+                  (<code><span title="dict">dict</span>[<span title="sympy.Symbol">Symbol</span>, <span title="numpy.ndarray">ndarray</span>]</code>)
+              –
+              <div class="doc-md-description">
+                <p>A mapping whose keys are known symbols and
+whose values are vectors containing values compatible with SymPy
+numbers.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/cixerlab/model/expr_analyzer.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+    <span class="bp">self</span><span class="p">,</span>
+    <span class="n">expression</span><span class="p">:</span> <span class="n">sp</span><span class="o">.</span><span class="n">Expr</span><span class="p">,</span>
+    <span class="n">known_symbols_map</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">sp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Initialize an expression analyzer.</span>
+
+<span class="sd">    :param expression: The SymPy expression to analyze.</span>
+<span class="sd">    :param known_symbols_map: A mapping whose keys are known symbols and</span>
+<span class="sd">        whose values are vectors containing values compatible with SymPy</span>
+<span class="sd">        numbers.</span>
+<span class="sd">    """</span>
+
+    <span class="bp">self</span><span class="o">.</span><span class="n">expr</span> <span class="o">=</span> <span class="n">expression</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">known_symbols_map</span> <span class="o">=</span> <span class="n">known_symbols_map</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">known_symbols</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">known_symbols_map</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-module">
+
+
+
+<h3 id="cixerlab.model.graph_wrapper" class="doc doc-heading">
+            <code>graph_wrapper</code>
+
+
+</h3>
+
+    <div class="doc doc-contents ">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h4 id="cixerlab.model.graph_wrapper.GraphWrapper" class="doc doc-heading">
+            <code>GraphWrapper</code>
+
+
+</h4>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Wraps graph-based expression analysis and substitution.</p>
+
+
+
+
+
+
+
+              <details class="quote">
+                <summary>Source code in <code>src/cixerlab/model/graph_wrapper.py</code></summary>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 10</span>
+<span class="normal"> 11</span>
+<span class="normal"> 12</span>
+<span class="normal"> 13</span>
+<span class="normal"> 14</span>
+<span class="normal"> 15</span>
+<span class="normal"> 16</span>
+<span class="normal"> 17</span>
+<span class="normal"> 18</span>
+<span class="normal"> 19</span>
+<span class="normal"> 20</span>
+<span class="normal"> 21</span>
+<span class="normal"> 22</span>
+<span class="normal"> 23</span>
+<span class="normal"> 24</span>
+<span class="normal"> 25</span>
+<span class="normal"> 26</span>
+<span class="normal"> 27</span>
+<span class="normal"> 28</span>
+<span class="normal"> 29</span>
+<span class="normal"> 30</span>
+<span class="normal"> 31</span>
+<span class="normal"> 32</span>
+<span class="normal"> 33</span>
+<span class="normal"> 34</span>
+<span class="normal"> 35</span>
+<span class="normal"> 36</span>
+<span class="normal"> 37</span>
+<span class="normal"> 38</span>
+<span class="normal"> 39</span>
+<span class="normal"> 40</span>
+<span class="normal"> 41</span>
+<span class="normal"> 42</span>
+<span class="normal"> 43</span>
+<span class="normal"> 44</span>
+<span class="normal"> 45</span>
+<span class="normal"> 46</span>
+<span class="normal"> 47</span>
+<span class="normal"> 48</span>
+<span class="normal"> 49</span>
+<span class="normal"> 50</span>
+<span class="normal"> 51</span>
+<span class="normal"> 52</span>
+<span class="normal"> 53</span>
+<span class="normal"> 54</span>
+<span class="normal"> 55</span>
+<span class="normal"> 56</span>
+<span class="normal"> 57</span>
+<span class="normal"> 58</span>
+<span class="normal"> 59</span>
+<span class="normal"> 60</span>
+<span class="normal"> 61</span>
+<span class="normal"> 62</span>
+<span class="normal"> 63</span>
+<span class="normal"> 64</span>
+<span class="normal"> 65</span>
+<span class="normal"> 66</span>
+<span class="normal"> 67</span>
+<span class="normal"> 68</span>
+<span class="normal"> 69</span>
+<span class="normal"> 70</span>
+<span class="normal"> 71</span>
+<span class="normal"> 72</span>
+<span class="normal"> 73</span>
+<span class="normal"> 74</span>
+<span class="normal"> 75</span>
+<span class="normal"> 76</span>
+<span class="normal"> 77</span>
+<span class="normal"> 78</span>
+<span class="normal"> 79</span>
+<span class="normal"> 80</span>
+<span class="normal"> 81</span>
+<span class="normal"> 82</span>
+<span class="normal"> 83</span>
+<span class="normal"> 84</span>
+<span class="normal"> 85</span>
+<span class="normal"> 86</span>
+<span class="normal"> 87</span>
+<span class="normal"> 88</span>
+<span class="normal"> 89</span>
+<span class="normal"> 90</span>
+<span class="normal"> 91</span>
+<span class="normal"> 92</span>
+<span class="normal"> 93</span>
+<span class="normal"> 94</span>
+<span class="normal"> 95</span>
+<span class="normal"> 96</span>
+<span class="normal"> 97</span>
+<span class="normal"> 98</span>
+<span class="normal"> 99</span>
+<span class="normal">100</span>
+<span class="normal">101</span>
+<span class="normal">102</span>
+<span class="normal">103</span>
+<span class="normal">104</span>
+<span class="normal">105</span>
+<span class="normal">106</span>
+<span class="normal">107</span>
+<span class="normal">108</span>
+<span class="normal">109</span>
+<span class="normal">110</span>
+<span class="normal">111</span>
+<span class="normal">112</span>
+<span class="normal">113</span>
+<span class="normal">114</span>
+<span class="normal">115</span>
+<span class="normal">116</span>
+<span class="normal">117</span>
+<span class="normal">118</span>
+<span class="normal">119</span>
+<span class="normal">120</span>
+<span class="normal">121</span>
+<span class="normal">122</span>
+<span class="normal">123</span>
+<span class="normal">124</span>
+<span class="normal">125</span>
+<span class="normal">126</span>
+<span class="normal">127</span>
+<span class="normal">128</span>
+<span class="normal">129</span>
+<span class="normal">130</span>
+<span class="normal">131</span>
+<span class="normal">132</span>
+<span class="normal">133</span>
+<span class="normal">134</span>
+<span class="normal">135</span>
+<span class="normal">136</span>
+<span class="normal">137</span>
+<span class="normal">138</span>
+<span class="normal">139</span>
+<span class="normal">140</span>
+<span class="normal">141</span>
+<span class="normal">142</span>
+<span class="normal">143</span>
+<span class="normal">144</span>
+<span class="normal">145</span>
+<span class="normal">146</span>
+<span class="normal">147</span>
+<span class="normal">148</span>
+<span class="normal">149</span>
+<span class="normal">150</span>
+<span class="normal">151</span>
+<span class="normal">152</span>
+<span class="normal">153</span>
+<span class="normal">154</span>
+<span class="normal">155</span>
+<span class="normal">156</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">GraphWrapper</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Wraps graph-based expression analysis and substitution."""</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">expr</span><span class="p">:</span> <span class="n">sp</span><span class="o">.</span><span class="n">Expr</span><span class="p">,</span>
+        <span class="n">known_symbols_map</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">sp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Initialize a graph wrapper.</span>
+
+<span class="sd">        :param expr: The SymPy expression that represents the program.</span>
+<span class="sd">        :param known_symbols_map: A mapping whose keys are SymPy symbols and</span>
+<span class="sd">            whose values are vectors with possible values. These</span>
+<span class="sd">            values must be compatible with SymPy's subs method and may</span>
+<span class="sd">            be Python primitives, NumPy values, or SymPy values.</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">expr</span> <span class="o">=</span> <span class="n">expr</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">known_symbols_map</span> <span class="o">=</span> <span class="n">known_symbols_map</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_dag</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Determine whether the graph is</span>
+<span class="sd">        a directed acyclic graph (DAG).</span>
+
+<span class="sd">        :return: True if the graph is a DAG;</span>
+<span class="sd">            False otherwise.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">unknown_symbols</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">source_graph</span> \
+                <span class="o">=</span> <span class="n">ig</span><span class="o">.</span><span class="n">Graph</span><span class="o">.</span><span class="n">ListDict</span><span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">formatted_symbol_to_dependency</span><span class="p">,</span> <span class="n">directed</span><span class="o">=</span><span class="kc">True</span>
+                    <span class="p">)</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">source_graph</span><span class="o">.</span><span class="n">is_dag</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">unknown_symbols</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">[</span><span class="n">sp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        :return: The symbols whose values are unknown.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">expr_analyzer</span><span class="o">.</span><span class="n">unknown_symbols</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">solution</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Solution</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        :return: Solution object produced by the expression analyzer.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">expr_analyzer</span><span class="o">.</span><span class="n">solution</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">formatted_symbol_to_dependency</span><span class="p">(</span>
+        <span class="bp">self</span>
+            <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">"""Return the formatted symbol-to-dependency mapping.</span>
+
+<span class="sd">        Each key is a symbol represented as a string, and each value is a list</span>
+<span class="sd">        of its dependencies, also represented as strings. These dependencies</span>
+<span class="sd">        are required to calculate the solution expression. The list is empty</span>
+<span class="sd">        when a symbol has no dependencies.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">expr_analyzer</span><span class="o">.</span><span class="n">formatted_symbol_to_dependency</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">expr_analyzer</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ExpressionAnalyzer</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        :return: Expression analyzer object used for this graph wrapper.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="n">ExpressionAnalyzer</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">expr</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">known_symbols_map</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">known_symbols_setter</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">known_symbols_map</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">sp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span>
+            <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Set the known-symbols mapping.</span>
+
+<span class="sd">        :param known_symbols_map: The new mapping of known symbols to values.</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">known_symbols_map</span> <span class="o">=</span> <span class="n">known_symbols_map</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_symbol_to_values</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="n">sp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return symbol to value property adding exceptions for limit cases</span>
+<span class="sd">        of use.</span>
+
+<span class="sd">        :raises RuntimeError: The graph object is not a DAG</span>
+<span class="sd">        :raises RuntimeError: A general error in the substitution process</span>
+<span class="sd">        :return: A mapping from symbols to their possible values.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_dag</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"Cannot solve a non-DAG."</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">unknown_symbols</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">{}</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">symbol_to_values</span>
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Failed to substitute values into expression </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">expr</span><span class="si">!r}</span><span class="s2">."</span>
+            <span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">symbol_to_values</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="n">sp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        :return: A map where the key is a solved SymPy symbol</span>
+<span class="sd">            and its value is a vector of SymPy expressions</span>
+<span class="sd">            substituted which numerical value satisfy</span>
+<span class="sd">            the general solution in its isolated original expression.</span>
+<span class="sd">        """</span>
+        <span class="n">symbol_to_substitution</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">symbol</span><span class="p">,</span> <span class="n">solutions</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">solution</span><span class="o">.</span><span class="n">symbol_to_solutions</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">symbol</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">known_symbols_map</span><span class="p">:</span>
+                <span class="k">continue</span>
+
+            <span class="n">all_substitutions</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="k">for</span> <span class="n">solution_expr</span> <span class="ow">in</span> <span class="n">solutions</span><span class="p">:</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">solution_expr</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">Expr</span><span class="p">):</span>
+                    <span class="k">raise</span> <span class="n">TypeNotExpected</span><span class="p">(</span>
+                        <span class="s2">"Solution expression"</span><span class="p">,</span>
+                        <span class="n">solution_expr</span><span class="p">,</span>
+                        <span class="n">sp</span><span class="o">.</span><span class="n">Expr</span>
+                    <span class="p">)</span>
+                <span class="n">substitutions</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_calc_substitutions</span><span class="p">(</span><span class="n">solution_expr</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">sub</span> <span class="ow">in</span> <span class="n">substitutions</span><span class="p">:</span>
+                    <span class="n">all_substitutions</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sub</span><span class="p">)</span>
+            <span class="n">symbol_to_substitution</span><span class="p">[</span><span class="n">symbol</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">all_substitutions</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">symbol_to_substitution</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_calc_substitutions</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">solution_expr</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">flatiter</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Calculate substitutions for a solution expression.</span>
+
+<span class="sd">        :param solution_expr: The solution expression to substitute values</span>
+<span class="sd">            into.</span>
+<span class="sd">        :return: A NumPy flat iterator containing all calculated substitutions.</span>
+<span class="sd">        """</span>
+        <span class="n">dependencies</span> \
+            <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">solution</span><span class="o">.</span><span class="n">solution_to_dependencies</span><span class="p">[</span><span class="n">solution_expr</span><span class="p">])</span>
+        <span class="n">subs_shape</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">known_symbols_map</span><span class="p">[</span><span class="n">dep</span><span class="p">]</span><span class="o">.</span><span class="n">size</span> <span class="k">for</span> <span class="n">dep</span> <span class="ow">in</span> <span class="n">dependencies</span><span class="p">]</span>
+        <span class="n">subs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">subs_shape</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">sub_idx</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">ndindex</span><span class="p">(</span><span class="n">subs</span><span class="o">.</span><span class="n">shape</span><span class="p">):</span>
+            <span class="n">dependency_to_val</span> <span class="o">=</span> <span class="p">{}</span>
+            <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">size</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">sub_idx</span><span class="p">):</span>
+                <span class="n">dep</span> <span class="o">=</span> <span class="n">dependencies</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span>
+                <span class="n">dep_val</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">known_symbols_map</span><span class="p">[</span><span class="n">dep</span><span class="p">]</span><span class="o">.</span><span class="n">flat</span><span class="p">[</span><span class="n">size</span><span class="p">]</span>
+                <span class="n">dependency_to_val</span><span class="p">[</span><span class="n">dep</span><span class="p">]</span> <span class="o">=</span> <span class="n">dep_val</span>
+            <span class="n">substitution</span> <span class="o">=</span> <span class="n">solution_expr</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">dependency_to_val</span><span class="p">)</span>
+            <span class="n">subs</span><span class="p">[</span><span class="n">sub_idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">substitution</span>
+        <span class="n">formatted_subs</span> <span class="o">=</span> <span class="n">subs</span><span class="o">.</span><span class="n">flat</span>
+        <span class="k">return</span> <span class="n">formatted_subs</span>
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h5 id="cixerlab.model.graph_wrapper.GraphWrapper.expr" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">expr</span> <span class="o">=</span> <span class="n">expr</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h5>
+
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h5 id="cixerlab.model.graph_wrapper.GraphWrapper.expr_analyzer" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">expr_analyzer</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h5>
+
+
+    <div class="doc doc-contents ">
+
+        
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code><span title="src.cixerlab.model.expr_analyzer.ExpressionAnalyzer">ExpressionAnalyzer</span></code>
+              –
+              <div class="doc-md-description">
+                <p>Expression analyzer object used for this graph wrapper.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h5 id="cixerlab.model.graph_wrapper.GraphWrapper.formatted_symbol_to_dependency" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">formatted_symbol_to_dependency</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h5>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the formatted symbol-to-dependency mapping.</p>
+<p>Each key is a symbol represented as a string, and each value is a list
+of its dependencies, also represented as strings. These dependencies
+are required to calculate the solution expression. The list is empty
+when a symbol has no dependencies.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h5 id="cixerlab.model.graph_wrapper.GraphWrapper.is_dag" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">is_dag</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h5>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Determine whether the graph is
+a directed acyclic graph (DAG).</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code><span title="bool">bool</span></code>
+              –
+              <div class="doc-md-description">
+                <p>True if the graph is a DAG;
+False otherwise.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h5 id="cixerlab.model.graph_wrapper.GraphWrapper.known_symbols_map" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">known_symbols_map</span> <span class="o">=</span> <span class="n">known_symbols_map</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h5>
+
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h5 id="cixerlab.model.graph_wrapper.GraphWrapper.solution" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">solution</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h5>
+
+
+    <div class="doc doc-contents ">
+
+        
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code><span title="src.cixerlab.model.expr_analyzer.Solution">Solution</span></code>
+              –
+              <div class="doc-md-description">
+                <p>Solution object produced by the expression analyzer.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h5 id="cixerlab.model.graph_wrapper.GraphWrapper.symbol_to_values" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">symbol_to_values</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h5>
+
+
+    <div class="doc doc-contents ">
+
+        
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code><span title="dict">dict</span>[<span title="sympy.Symbol">Symbol</span>, <span title="numpy.ndarray">ndarray</span>]</code>
+              –
+              <div class="doc-md-description">
+                <p>A map where the key is a solved SymPy symbol
+and its value is a vector of SymPy expressions
+substituted which numerical value satisfy
+the general solution in its isolated original expression.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h5 id="cixerlab.model.graph_wrapper.GraphWrapper.unknown_symbols" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">unknown_symbols</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h5>
+
+
+    <div class="doc doc-contents ">
+
+        
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code><span title="set">set</span>[<span title="sympy.Symbol">Symbol</span>]</code>
+              –
+              <div class="doc-md-description">
+                <p>The symbols whose values are unknown.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h5 id="cixerlab.model.graph_wrapper.GraphWrapper.__init__" class="doc doc-heading">
+            <code class="highlight language-python"><span class="fm">__init__</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">known_symbols_map</span><span class="p">)</span></code>
+
+</h5>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Initialize a graph wrapper.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>expr</code></b>
+                  (<code><span title="sympy.Expr">Expr</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>The SymPy expression that represents the program.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>known_symbols_map</code></b>
+                  (<code><span title="dict">dict</span>[<span title="sympy.Symbol">Symbol</span>, <span title="numpy.ndarray">ndarray</span>]</code>)
+              –
+              <div class="doc-md-description">
+                <p>A mapping whose keys are SymPy symbols and
+whose values are vectors with possible values. These
+values must be compatible with SymPy's subs method and may
+be Python primitives, NumPy values, or SymPy values.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/cixerlab/model/graph_wrapper.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+    <span class="bp">self</span><span class="p">,</span>
+    <span class="n">expr</span><span class="p">:</span> <span class="n">sp</span><span class="o">.</span><span class="n">Expr</span><span class="p">,</span>
+    <span class="n">known_symbols_map</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">sp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Initialize a graph wrapper.</span>
+
+<span class="sd">    :param expr: The SymPy expression that represents the program.</span>
+<span class="sd">    :param known_symbols_map: A mapping whose keys are SymPy symbols and</span>
+<span class="sd">        whose values are vectors with possible values. These</span>
+<span class="sd">        values must be compatible with SymPy's subs method and may</span>
+<span class="sd">        be Python primitives, NumPy values, or SymPy values.</span>
+<span class="sd">    """</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">expr</span> <span class="o">=</span> <span class="n">expr</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">known_symbols_map</span> <span class="o">=</span> <span class="n">known_symbols_map</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h5 id="cixerlab.model.graph_wrapper.GraphWrapper.get_symbol_to_values" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">get_symbol_to_values</span><span class="p">()</span></code>
+
+</h5>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return symbol to value property adding exceptions for limit cases
+of use.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code><span title="dict">dict</span>[<span title="sympy.Symbol">Symbol</span>, <span title="numpy.ndarray">ndarray</span>]</code>
+              –
+              <div class="doc-md-description">
+                <p>A mapping from symbols to their possible values.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Raises:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code>RuntimeError</code>
+              –
+              <div class="doc-md-description">
+                <p>The graph object is not a DAG</p>
+              </div>
+            </li>
+            <li>
+                  <code>RuntimeError</code>
+              –
+              <div class="doc-md-description">
+                <p>A general error in the substitution process</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/cixerlab/model/graph_wrapper.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 89</span>
+<span class="normal"> 90</span>
+<span class="normal"> 91</span>
+<span class="normal"> 92</span>
+<span class="normal"> 93</span>
+<span class="normal"> 94</span>
+<span class="normal"> 95</span>
+<span class="normal"> 96</span>
+<span class="normal"> 97</span>
+<span class="normal"> 98</span>
+<span class="normal"> 99</span>
+<span class="normal">100</span>
+<span class="normal">101</span>
+<span class="normal">102</span>
+<span class="normal">103</span>
+<span class="normal">104</span>
+<span class="normal">105</span>
+<span class="normal">106</span>
+<span class="normal">107</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_symbol_to_values</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="n">sp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return symbol to value property adding exceptions for limit cases</span>
+<span class="sd">    of use.</span>
+
+<span class="sd">    :raises RuntimeError: The graph object is not a DAG</span>
+<span class="sd">    :raises RuntimeError: A general error in the substitution process</span>
+<span class="sd">    :return: A mapping from symbols to their possible values.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_dag</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"Cannot solve a non-DAG."</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">unknown_symbols</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">{}</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">symbol_to_values</span>
+    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Failed to substitute values into expression </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">expr</span><span class="si">!r}</span><span class="s2">."</span>
+        <span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h5 id="cixerlab.model.graph_wrapper.GraphWrapper.known_symbols_setter" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">known_symbols_setter</span><span class="p">(</span><span class="n">known_symbols_map</span><span class="p">)</span></code>
+
+</h5>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Set the known-symbols mapping.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>known_symbols_map</code></b>
+                  (<code><span title="dict">dict</span>[<span title="sympy.Symbol">Symbol</span>, <span title="numpy.ndarray">ndarray</span>]</code>)
+              –
+              <div class="doc-md-description">
+                <p>The new mapping of known symbols to values.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/cixerlab/model/graph_wrapper.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">79</span>
+<span class="normal">80</span>
+<span class="normal">81</span>
+<span class="normal">82</span>
+<span class="normal">83</span>
+<span class="normal">84</span>
+<span class="normal">85</span>
+<span class="normal">86</span>
+<span class="normal">87</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">known_symbols_setter</span><span class="p">(</span>
+    <span class="bp">self</span><span class="p">,</span>
+    <span class="n">known_symbols_map</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">sp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span>
+        <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Set the known-symbols mapping.</span>
+
+<span class="sd">    :param known_symbols_map: The new mapping of known symbols to values.</span>
+<span class="sd">    """</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">known_symbols_map</span> <span class="o">=</span> <span class="n">known_symbols_map</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-module">
+
+
+
+<h3 id="cixerlab.model.instancer_graph" class="doc doc-heading">
+            <code>instancer_graph</code>
+
+
+</h3>
+
+    <div class="doc doc-contents ">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h4 id="cixerlab.model.instancer_graph.InstancerGraph" class="doc doc-heading">
+            <code>InstancerGraph</code>
+
+
+</h4>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Main graph that processes the global graph topological sorting, solving
+and business logic.</p>
+
+
+
+
+
+
+
+              <details class="quote">
+                <summary>Source code in <code>src/cixerlab/model/instancer_graph.py</code></summary>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">  9</span>
+<span class="normal"> 10</span>
+<span class="normal"> 11</span>
+<span class="normal"> 12</span>
+<span class="normal"> 13</span>
+<span class="normal"> 14</span>
+<span class="normal"> 15</span>
+<span class="normal"> 16</span>
+<span class="normal"> 17</span>
+<span class="normal"> 18</span>
+<span class="normal"> 19</span>
+<span class="normal"> 20</span>
+<span class="normal"> 21</span>
+<span class="normal"> 22</span>
+<span class="normal"> 23</span>
+<span class="normal"> 24</span>
+<span class="normal"> 25</span>
+<span class="normal"> 26</span>
+<span class="normal"> 27</span>
+<span class="normal"> 28</span>
+<span class="normal"> 29</span>
+<span class="normal"> 30</span>
+<span class="normal"> 31</span>
+<span class="normal"> 32</span>
+<span class="normal"> 33</span>
+<span class="normal"> 34</span>
+<span class="normal"> 35</span>
+<span class="normal"> 36</span>
+<span class="normal"> 37</span>
+<span class="normal"> 38</span>
+<span class="normal"> 39</span>
+<span class="normal"> 40</span>
+<span class="normal"> 41</span>
+<span class="normal"> 42</span>
+<span class="normal"> 43</span>
+<span class="normal"> 44</span>
+<span class="normal"> 45</span>
+<span class="normal"> 46</span>
+<span class="normal"> 47</span>
+<span class="normal"> 48</span>
+<span class="normal"> 49</span>
+<span class="normal"> 50</span>
+<span class="normal"> 51</span>
+<span class="normal"> 52</span>
+<span class="normal"> 53</span>
+<span class="normal"> 54</span>
+<span class="normal"> 55</span>
+<span class="normal"> 56</span>
+<span class="normal"> 57</span>
+<span class="normal"> 58</span>
+<span class="normal"> 59</span>
+<span class="normal"> 60</span>
+<span class="normal"> 61</span>
+<span class="normal"> 62</span>
+<span class="normal"> 63</span>
+<span class="normal"> 64</span>
+<span class="normal"> 65</span>
+<span class="normal"> 66</span>
+<span class="normal"> 67</span>
+<span class="normal"> 68</span>
+<span class="normal"> 69</span>
+<span class="normal"> 70</span>
+<span class="normal"> 71</span>
+<span class="normal"> 72</span>
+<span class="normal"> 73</span>
+<span class="normal"> 74</span>
+<span class="normal"> 75</span>
+<span class="normal"> 76</span>
+<span class="normal"> 77</span>
+<span class="normal"> 78</span>
+<span class="normal"> 79</span>
+<span class="normal"> 80</span>
+<span class="normal"> 81</span>
+<span class="normal"> 82</span>
+<span class="normal"> 83</span>
+<span class="normal"> 84</span>
+<span class="normal"> 85</span>
+<span class="normal"> 86</span>
+<span class="normal"> 87</span>
+<span class="normal"> 88</span>
+<span class="normal"> 89</span>
+<span class="normal"> 90</span>
+<span class="normal"> 91</span>
+<span class="normal"> 92</span>
+<span class="normal"> 93</span>
+<span class="normal"> 94</span>
+<span class="normal"> 95</span>
+<span class="normal"> 96</span>
+<span class="normal"> 97</span>
+<span class="normal"> 98</span>
+<span class="normal"> 99</span>
+<span class="normal">100</span>
+<span class="normal">101</span>
+<span class="normal">102</span>
+<span class="normal">103</span>
+<span class="normal">104</span>
+<span class="normal">105</span>
+<span class="normal">106</span>
+<span class="normal">107</span>
+<span class="normal">108</span>
+<span class="normal">109</span>
+<span class="normal">110</span>
+<span class="normal">111</span>
+<span class="normal">112</span>
+<span class="normal">113</span>
+<span class="normal">114</span>
+<span class="normal">115</span>
+<span class="normal">116</span>
+<span class="normal">117</span>
+<span class="normal">118</span>
+<span class="normal">119</span>
+<span class="normal">120</span>
+<span class="normal">121</span>
+<span class="normal">122</span>
+<span class="normal">123</span>
+<span class="normal">124</span>
+<span class="normal">125</span>
+<span class="normal">126</span>
+<span class="normal">127</span>
+<span class="normal">128</span>
+<span class="normal">129</span>
+<span class="normal">130</span>
+<span class="normal">131</span>
+<span class="normal">132</span>
+<span class="normal">133</span>
+<span class="normal">134</span>
+<span class="normal">135</span>
+<span class="normal">136</span>
+<span class="normal">137</span>
+<span class="normal">138</span>
+<span class="normal">139</span>
+<span class="normal">140</span>
+<span class="normal">141</span>
+<span class="normal">142</span>
+<span class="normal">143</span>
+<span class="normal">144</span>
+<span class="normal">145</span>
+<span class="normal">146</span>
+<span class="normal">147</span>
+<span class="normal">148</span>
+<span class="normal">149</span>
+<span class="normal">150</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">InstancerGraph</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Main graph that processes the global graph topological sorting, solving</span>
+<span class="sd">    and business logic.</span>
+<span class="sd">    """</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">known_symbols_map</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">sp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span>
+        <span class="n">expressions</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="n">sp</span><span class="o">.</span><span class="n">Expr</span><span class="p">]</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Initialize the graph with known symbol values and expressions.</span>
+
+<span class="sd">        :param expressions: A set of SymPy expressions.</span>
+<span class="sd">        :param known_symbols_map: A mapping whose keys are SymPy symbols and</span>
+<span class="sd">            whose values are vectors of possible values. These</span>
+<span class="sd">            values must be compatible with SymPy's solve function and may be</span>
+<span class="sd">            Python primitives, NumPy values, or SymPy values.</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">known_symbols_map</span> <span class="o">=</span> <span class="n">known_symbols_map</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">expressions</span> <span class="o">=</span> <span class="n">expressions</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">solved_exprs</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">solve_solvable_symbols</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Find and solve unknown symbols in expressions whose graphs are DAGs.</span>
+
+<span class="sd">        Update the known-symbols mapping with each DAG's solutions. Then</span>
+<span class="sd">        repeatedly check adjacent graphs for newly solvable DAGs until no more</span>
+<span class="sd">        are found.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">all_dags</span><span class="p">:</span>
+            <span class="n">adjacent_to_dags</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_adjacent_to_dags</span><span class="p">()</span>
+            <span class="k">for</span> <span class="n">dag</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">all_dags</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_update_instance</span><span class="p">(</span><span class="n">dag</span><span class="p">)</span>
+            <span class="n">adjacent_dags</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_extract_dags</span><span class="p">(</span>
+                <span class="n">adjacent_to_dags</span>
+                <span class="p">)</span>
+            <span class="k">while</span> <span class="n">adjacent_dags</span><span class="p">:</span>
+                <span class="k">for</span> <span class="n">dag</span> <span class="ow">in</span> <span class="n">adjacent_dags</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_update_instance</span><span class="p">(</span><span class="n">dag</span><span class="p">)</span>
+                <span class="n">adjacent_to_dags</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_adjacent_to_dags</span><span class="p">()</span>
+                <span class="n">adjacent_dags</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_extract_dags</span><span class="p">(</span>
+                    <span class="n">adjacent_to_dags</span>
+                    <span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">all_dags</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">[</span><span class="n">GraphWrapper</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        :return: A set of all DAG instances</span>
+<span class="sd">        """</span>
+        <span class="n">all_dags</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_extract_dags</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">graph_wrappers</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">all_dags</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_extract_dags</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">graphs</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">GraphWrapper</span><span class="p">]</span>
+            <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">[</span><span class="n">GraphWrapper</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Extract all DAGs in an iterable</span>
+
+<span class="sd">        :param graphs: An iterable of GraphWrapper elements</span>
+<span class="sd">        :return: A set with all DAGs in the iterable</span>
+<span class="sd">        """</span>
+        <span class="n">dags</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">graph</span> <span class="ow">in</span> <span class="n">graphs</span><span class="p">:</span>
+            <span class="n">graph</span><span class="o">.</span><span class="n">known_symbols_setter</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">known_symbols_map</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">graph</span><span class="o">.</span><span class="n">is_dag</span><span class="p">:</span>
+                <span class="n">dags</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">graph</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">dags</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_get_adjacent_to_dags</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">[</span><span class="n">GraphWrapper</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        :return: A set of graphs adjacent to the currently solvable DAGs.</span>
+<span class="sd">        """</span>
+        <span class="n">adjacent_graphs</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">graph_i</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">all_dags</span><span class="p">:</span>
+            <span class="n">adjacent_graphs_expr_i</span> \
+                <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">graph_expr_to_dependency</span><span class="p">[</span><span class="n">graph_i</span><span class="o">.</span><span class="n">expr</span><span class="p">]</span>
+            <span class="n">adjacent_graphs_i</span> <span class="o">=</span> <span class="p">[</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">expr_to_graph</span><span class="p">[</span><span class="n">graph_expr</span><span class="p">]</span>
+                <span class="k">for</span> <span class="n">graph_expr</span> <span class="ow">in</span> <span class="n">adjacent_graphs_expr_i</span>
+                <span class="p">]</span>
+            <span class="k">for</span> <span class="n">graph</span> <span class="ow">in</span> <span class="n">adjacent_graphs_i</span><span class="p">:</span>
+                <span class="n">adjacent_graphs</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">graph</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">adjacent_graphs</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_update_instance</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dag</span><span class="p">:</span> <span class="n">GraphWrapper</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Update the known symbols and solved expressions using a DAG's</span>
+<span class="sd">        solution.</span>
+
+<span class="sd">        :param dag: A GraphWrapper whose graph is a DAG.</span>
+<span class="sd">        """</span>
+        <span class="n">solved_symbols_map</span> <span class="o">=</span> <span class="n">dag</span><span class="o">.</span><span class="n">get_symbol_to_values</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">known_symbols_map</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">solved_symbols_map</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">solved_exprs</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">dag</span><span class="o">.</span><span class="n">expr</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">expr_to_graph</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="n">sp</span><span class="o">.</span><span class="n">Expr</span><span class="p">,</span> <span class="n">GraphWrapper</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        :return: Return a mapping from each expression to its GraphWrapper.</span>
+<span class="sd">        """</span>
+        <span class="n">expr_to_graph</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">graph</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">graph_wrappers</span><span class="p">:</span>
+            <span class="n">expr_to_graph</span><span class="p">[</span><span class="n">graph</span><span class="o">.</span><span class="n">expr</span><span class="p">]</span> <span class="o">=</span> <span class="n">graph</span>
+        <span class="k">return</span> <span class="n">expr_to_graph</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">graph_wrappers</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">[</span><span class="n">GraphWrapper</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        :return: A a set of GraphWrapper instances, one for each expression.</span>
+<span class="sd">        """</span>
+        <span class="n">graph_wrappers</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">expr</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">expressions</span><span class="p">:</span>
+            <span class="n">graph_wrapper</span> <span class="o">=</span> <span class="n">GraphWrapper</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">known_symbols_map</span><span class="p">)</span>
+            <span class="n">graph_wrappers</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">graph_wrapper</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">graph_wrappers</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">graph_expr_to_dependency</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> \
+            <span class="nb">dict</span><span class="p">[</span><span class="n">sp</span><span class="o">.</span><span class="n">Expr</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="n">sp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        :return: A map where each key is an expression represented by a</span>
+<span class="sd">        GraphWrapper. Its value is the set of other expressions whose graphs</span>
+<span class="sd">        share at least one unknown</span>
+<span class="sd">        symbol with it.</span>
+<span class="sd">        """</span>
+        <span class="n">graph_expr_to_dependency</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">graph_wrapper_i</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">graph_wrappers</span><span class="p">:</span>
+            <span class="n">graph_expr_i</span> <span class="o">=</span> <span class="n">graph_wrapper_i</span><span class="o">.</span><span class="n">expr</span>
+            <span class="n">graph_expr_to_dependency</span><span class="p">[</span><span class="n">graph_expr_i</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+            <span class="n">graph_expr_i_dependencies</span> <span class="o">=</span> <span class="n">graph_expr_to_dependency</span><span class="p">[</span><span class="n">graph_expr_i</span><span class="p">]</span>
+            <span class="n">unknown_symbols_i</span><span class="p">:</span> <span class="nb">set</span> <span class="o">=</span> <span class="n">graph_wrapper_i</span><span class="o">.</span><span class="n">unknown_symbols</span>
+            <span class="k">for</span> <span class="n">graph_wrapper_j</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">graph_wrappers</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">graph_wrapper_i</span><span class="o">.</span><span class="n">expr</span> <span class="o">==</span> <span class="n">graph_wrapper_j</span><span class="o">.</span><span class="n">expr</span><span class="p">:</span>
+                    <span class="k">continue</span>
+                <span class="n">graph_expr_j</span> <span class="o">=</span> <span class="n">graph_wrapper_j</span><span class="o">.</span><span class="n">expr</span>
+                <span class="n">unknown_symbols_j</span><span class="p">:</span> <span class="nb">set</span> <span class="o">=</span> <span class="n">graph_wrapper_j</span><span class="o">.</span><span class="n">unknown_symbols</span>
+                <span class="n">common_unknown_symbols</span> <span class="o">=</span> <span class="n">unknown_symbols_i</span><span class="o">.</span><span class="n">intersection</span><span class="p">(</span>
+                    <span class="n">unknown_symbols_j</span>
+                <span class="p">)</span>
+                <span class="k">if</span> <span class="n">common_unknown_symbols</span><span class="p">:</span>
+                    <span class="n">graph_expr_i_dependencies</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">graph_expr_j</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">graph_expr_to_dependency</span>
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h5 id="cixerlab.model.instancer_graph.InstancerGraph.all_dags" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">all_dags</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h5>
+
+
+    <div class="doc doc-contents ">
+
+        
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code><span title="set">set</span>[<span title="src.cixerlab.model.graph_wrapper.GraphWrapper">GraphWrapper</span>]</code>
+              –
+              <div class="doc-md-description">
+                <p>A set of all DAG instances</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h5 id="cixerlab.model.instancer_graph.InstancerGraph.expr_to_graph" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">expr_to_graph</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h5>
+
+
+    <div class="doc doc-contents ">
+
+        
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code><span title="dict">dict</span>[<span title="sympy.Expr">Expr</span>, <span title="src.cixerlab.model.graph_wrapper.GraphWrapper">GraphWrapper</span>]</code>
+              –
+              <div class="doc-md-description">
+                <p>Return a mapping from each expression to its GraphWrapper.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h5 id="cixerlab.model.instancer_graph.InstancerGraph.expressions" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">expressions</span> <span class="o">=</span> <span class="n">expressions</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h5>
+
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h5 id="cixerlab.model.instancer_graph.InstancerGraph.graph_expr_to_dependency" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">graph_expr_to_dependency</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h5>
+
+
+    <div class="doc doc-contents ">
+
+        
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code><span title="dict">dict</span>[<span title="sympy.Expr">Expr</span>, <span title="set">set</span>[<span title="sympy.Symbol">Symbol</span>]]</code>
+              –
+              <div class="doc-md-description">
+                <p>A map where each key is an expression represented by a
+GraphWrapper. Its value is the set of other expressions whose graphs
+share at least one unknown
+symbol with it.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h5 id="cixerlab.model.instancer_graph.InstancerGraph.graph_wrappers" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">graph_wrappers</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h5>
+
+
+    <div class="doc doc-contents ">
+
+        
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code><span title="set">set</span>[<span title="src.cixerlab.model.graph_wrapper.GraphWrapper">GraphWrapper</span>]</code>
+              –
+              <div class="doc-md-description">
+                <p>A a set of GraphWrapper instances, one for each expression.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h5 id="cixerlab.model.instancer_graph.InstancerGraph.known_symbols_map" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">known_symbols_map</span> <span class="o">=</span> <span class="n">known_symbols_map</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h5>
+
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h5 id="cixerlab.model.instancer_graph.InstancerGraph.solved_exprs" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">solved_exprs</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h5>
+
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h5 id="cixerlab.model.instancer_graph.InstancerGraph.__init__" class="doc doc-heading">
+            <code class="highlight language-python"><span class="fm">__init__</span><span class="p">(</span><span class="n">known_symbols_map</span><span class="p">,</span> <span class="n">expressions</span><span class="p">)</span></code>
+
+</h5>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Initialize the graph with known symbol values and expressions.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>expressions</code></b>
+                  (<code><span title="set">set</span>[<span title="sympy.Expr">Expr</span>]</code>)
+              –
+              <div class="doc-md-description">
+                <p>A set of SymPy expressions.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>known_symbols_map</code></b>
+                  (<code><span title="dict">dict</span>[<span title="sympy.Symbol">Symbol</span>, <span title="numpy.ndarray">ndarray</span>]</code>)
+              –
+              <div class="doc-md-description">
+                <p>A mapping whose keys are SymPy symbols and
+whose values are vectors of possible values. These
+values must be compatible with SymPy's solve function and may be
+Python primitives, NumPy values, or SymPy values.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/cixerlab/model/instancer_graph.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+    <span class="bp">self</span><span class="p">,</span>
+    <span class="n">known_symbols_map</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">sp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span>
+    <span class="n">expressions</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="n">sp</span><span class="o">.</span><span class="n">Expr</span><span class="p">]</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Initialize the graph with known symbol values and expressions.</span>
+
+<span class="sd">    :param expressions: A set of SymPy expressions.</span>
+<span class="sd">    :param known_symbols_map: A mapping whose keys are SymPy symbols and</span>
+<span class="sd">        whose values are vectors of possible values. These</span>
+<span class="sd">        values must be compatible with SymPy's solve function and may be</span>
+<span class="sd">        Python primitives, NumPy values, or SymPy values.</span>
+<span class="sd">    """</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">known_symbols_map</span> <span class="o">=</span> <span class="n">known_symbols_map</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">expressions</span> <span class="o">=</span> <span class="n">expressions</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">solved_exprs</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h5 id="cixerlab.model.instancer_graph.InstancerGraph.solve_solvable_symbols" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">solve_solvable_symbols</span><span class="p">()</span></code>
+
+</h5>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Find and solve unknown symbols in expressions whose graphs are DAGs.</p>
+<p>Update the known-symbols mapping with each DAG's solutions. Then
+repeatedly check adjacent graphs for newly solvable DAGs until no more
+are found.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/cixerlab/model/instancer_graph.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">solve_solvable_symbols</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Find and solve unknown symbols in expressions whose graphs are DAGs.</span>
+
+<span class="sd">    Update the known-symbols mapping with each DAG's solutions. Then</span>
+<span class="sd">    repeatedly check adjacent graphs for newly solvable DAGs until no more</span>
+<span class="sd">    are found.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">all_dags</span><span class="p">:</span>
+        <span class="n">adjacent_to_dags</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_adjacent_to_dags</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">dag</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">all_dags</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_update_instance</span><span class="p">(</span><span class="n">dag</span><span class="p">)</span>
+        <span class="n">adjacent_dags</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_extract_dags</span><span class="p">(</span>
+            <span class="n">adjacent_to_dags</span>
+            <span class="p">)</span>
+        <span class="k">while</span> <span class="n">adjacent_dags</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">dag</span> <span class="ow">in</span> <span class="n">adjacent_dags</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_update_instance</span><span class="p">(</span><span class="n">dag</span><span class="p">)</span>
+            <span class="n">adjacent_to_dags</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_adjacent_to_dags</span><span class="p">()</span>
+            <span class="n">adjacent_dags</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_extract_dags</span><span class="p">(</span>
+                <span class="n">adjacent_to_dags</span>
+                <span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-module">
+
+
+
+<h3 id="cixerlab.model.solution" class="doc doc-heading">
+            <code>solution</code>
+
+
+</h3>
+
+    <div class="doc doc-contents ">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h4 id="cixerlab.model.solution.Solution" class="doc doc-heading">
+            <code>Solution</code>
+
+
+</h4>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Solve an expression for its unknown symbols.</p>
+
+
+
+
+
+
+
+              <details class="quote">
+                <summary>Source code in <code>src/cixerlab/model/solution.py</code></summary>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span>
+<span class="normal">55</span>
+<span class="normal">56</span>
+<span class="normal">57</span>
+<span class="normal">58</span>
+<span class="normal">59</span>
+<span class="normal">60</span>
+<span class="normal">61</span>
+<span class="normal">62</span>
+<span class="normal">63</span>
+<span class="normal">64</span>
+<span class="normal">65</span>
+<span class="normal">66</span>
+<span class="normal">67</span>
+<span class="normal">68</span>
+<span class="normal">69</span>
+<span class="normal">70</span>
+<span class="normal">71</span>
+<span class="normal">72</span>
+<span class="normal">73</span>
+<span class="normal">74</span>
+<span class="normal">75</span>
+<span class="normal">76</span>
+<span class="normal">77</span>
+<span class="normal">78</span>
+<span class="normal">79</span>
+<span class="normal">80</span>
+<span class="normal">81</span>
+<span class="normal">82</span>
+<span class="normal">83</span>
+<span class="normal">84</span>
+<span class="normal">85</span>
+<span class="normal">86</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Solution</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Solve an expression for its unknown symbols.</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">expression</span><span class="p">:</span> <span class="n">sp</span><span class="o">.</span><span class="n">Expr</span><span class="p">,</span>
+        <span class="n">known_symbols</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="n">sp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">],</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Initialize a solution for an expression.</span>
+<span class="sd">        :param expression: The SymPy expression to solve.</span>
+<span class="sd">        :param known_symbols: The symbols whose values are already known.</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">expression</span> <span class="o">=</span> <span class="n">expression</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">known_symbols</span> <span class="o">=</span> <span class="n">known_symbols</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">symbol_to_solutions</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="n">sp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">sp</span><span class="o">.</span><span class="n">Expr</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">"""Return the solutions for each unknown symbol.</span>
+
+<span class="sd">        :return: A mapping from each unknown symbol to a list of expressions</span>
+<span class="sd">            that solve the input expression for that symbol.</span>
+<span class="sd">        """</span>
+        <span class="n">symbol_to_solutions</span> <span class="o">=</span> <span class="p">{}</span>
+
+        <span class="k">for</span> <span class="n">symbol</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">expression</span><span class="o">.</span><span class="n">free_symbols</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">symbol</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">known_symbols</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">solutions</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">expression</span><span class="p">,</span>
+                <span class="n">symbol</span>
+            <span class="p">)</span>
+            <span class="n">symbol_to_solutions</span><span class="p">[</span><span class="n">symbol</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">solutions</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">symbol_to_solutions</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">solution_to_dependencies</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="n">sp</span><span class="o">.</span><span class="n">Expr</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="n">sp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">"""Return the symbols used by each solution expression.</span>
+
+<span class="sd">        :return: A mapping from each solution expression to the set of symbols</span>
+<span class="sd">            on which it depends.</span>
+<span class="sd">        """</span>
+        <span class="n">solution_to_dependencies</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">solutions</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">symbol_to_solutions</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+            <span class="k">for</span> <span class="n">solution</span> <span class="ow">in</span> <span class="n">solutions</span><span class="p">:</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">solution</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">Expr</span><span class="p">):</span>
+                    <span class="k">raise</span> <span class="n">TypeNotExpected</span><span class="p">(</span>
+                        <span class="s2">"Solution"</span><span class="p">,</span>
+                        <span class="n">solution</span><span class="p">,</span>
+                        <span class="n">sp</span><span class="o">.</span><span class="n">Expr</span>
+                    <span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">dependencies</span> <span class="o">=</span> <span class="n">solution</span><span class="o">.</span><span class="n">free_symbols</span>
+                    <span class="n">solution_to_dependencies</span><span class="p">[</span><span class="n">solution</span><span class="p">]</span> <span class="o">=</span> <span class="n">dependencies</span>
+        <span class="k">return</span> <span class="n">solution_to_dependencies</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">symbol_to_dependencies</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="n">sp</span><span class="o">.</span><span class="n">Expr</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="n">sp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">"""Return the dependencies of each unknown symbol.</span>
+
+<span class="sd">        :return: A mapping from each unknown symbol to the set of symbols used</span>
+<span class="sd">            by its solution expressions.</span>
+<span class="sd">        """</span>
+        <span class="n">symbol_to_dependencies</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">symbol</span><span class="p">,</span> <span class="n">solutions</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">symbol_to_solutions</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">dependencies</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+            <span class="k">for</span> <span class="n">solution</span> <span class="ow">in</span> <span class="n">solutions</span><span class="p">:</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">solution</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">Expr</span><span class="p">):</span>
+                    <span class="k">raise</span> <span class="n">TypeNotExpected</span><span class="p">(</span>
+                        <span class="s2">"Solution"</span><span class="p">,</span>
+                        <span class="n">solution</span><span class="p">,</span>
+                        <span class="n">sp</span><span class="o">.</span><span class="n">Expr</span>
+                    <span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">dependencies</span> \
+                        <span class="o">=</span> <span class="n">dependencies</span><span class="o">.</span><span class="n">union</span><span class="p">(</span>
+                            <span class="bp">self</span><span class="o">.</span><span class="n">solution_to_dependencies</span><span class="p">[</span><span class="n">solution</span><span class="p">]</span>
+                        <span class="p">)</span>
+            <span class="n">symbol_to_dependencies</span><span class="p">[</span><span class="n">symbol</span><span class="p">]</span> <span class="o">=</span> <span class="n">dependencies</span>
+        <span class="k">return</span> <span class="n">symbol_to_dependencies</span>
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h5 id="cixerlab.model.solution.Solution.expression" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">expression</span> <span class="o">=</span> <span class="n">expression</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h5>
+
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h5 id="cixerlab.model.solution.Solution.known_symbols" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">known_symbols</span> <span class="o">=</span> <span class="n">known_symbols</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+</h5>
+
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h5 id="cixerlab.model.solution.Solution.solution_to_dependencies" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">solution_to_dependencies</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h5>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the symbols used by each solution expression.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code><span title="dict">dict</span>[<span title="sympy.Expr">Expr</span>, <span title="set">set</span>[<span title="sympy.Symbol">Symbol</span>]]</code>
+              –
+              <div class="doc-md-description">
+                <p>A mapping from each solution expression to the set of symbols
+on which it depends.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h5 id="cixerlab.model.solution.Solution.symbol_to_dependencies" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">symbol_to_dependencies</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h5>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the dependencies of each unknown symbol.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code><span title="dict">dict</span>[<span title="sympy.Expr">Expr</span>, <span title="set">set</span>[<span title="sympy.Symbol">Symbol</span>]]</code>
+              –
+              <div class="doc-md-description">
+                <p>A mapping from each unknown symbol to the set of symbols used
+by its solution expressions.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h5 id="cixerlab.model.solution.Solution.symbol_to_solutions" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">symbol_to_solutions</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h5>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the solutions for each unknown symbol.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+                  <code><span title="dict">dict</span>[<span title="sympy.Symbol">Symbol</span>, <span title="list">list</span>[<span title="sympy.Expr">Expr</span>]]</code>
+              –
+              <div class="doc-md-description">
+                <p>A mapping from each unknown symbol to a list of expressions
+that solve the input expression for that symbol.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h5 id="cixerlab.model.solution.Solution.__init__" class="doc doc-heading">
+            <code class="highlight language-python"><span class="fm">__init__</span><span class="p">(</span><span class="n">expression</span><span class="p">,</span> <span class="n">known_symbols</span><span class="p">)</span></code>
+
+</h5>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Initialize a solution for an expression.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>expression</code></b>
+                  (<code><span title="sympy.Expr">Expr</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>The SymPy expression to solve.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>known_symbols</code></b>
+                  (<code><span title="set">set</span>[<span title="sympy.Symbol">Symbol</span>]</code>)
+              –
+              <div class="doc-md-description">
+                <p>The symbols whose values are already known.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/cixerlab/model/solution.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+    <span class="bp">self</span><span class="p">,</span>
+    <span class="n">expression</span><span class="p">:</span> <span class="n">sp</span><span class="o">.</span><span class="n">Expr</span><span class="p">,</span>
+    <span class="n">known_symbols</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="n">sp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">],</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Initialize a solution for an expression.</span>
+<span class="sd">    :param expression: The SymPy expression to solve.</span>
+<span class="sd">    :param known_symbols: The symbols whose values are already known.</span>
+<span class="sd">    """</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">expression</span> <span class="o">=</span> <span class="n">expression</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">known_symbols</span> <span class="o">=</span> <span class="n">known_symbols</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-module">
+
+
+
+<h2 id="cixerlab.wrappers" class="doc doc-heading">
+            <code>wrappers</code>
+
+
+</h2>
+
+    <div class="doc doc-contents ">
+
+        <p>The module provides user interfaces that accept unformatted or raw
+data and transform it into structured information the model can process.
+It then returns the results produced by the model.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<h3 id="cixerlab.wrappers.instancer_wrapper" class="doc doc-heading">
+            <code>instancer_wrapper</code>
+
+
+</h3>
+
+    <div class="doc doc-contents ">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="cixerlab.wrappers.instancer_wrapper.MathematicalExpressionLike" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">MathematicalExpressionLike</span> <span class="o">=</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">sp</span><span class="o">.</span><span class="n">Expr</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+</h4>
+
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="cixerlab.wrappers.instancer_wrapper.SymbolLike" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">SymbolLike</span> <span class="o">=</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">sp</span><span class="o">.</span><span class="n">Symbol</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+</h4>
+
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h4 id="cixerlab.wrappers.instancer_wrapper.InstancerWrapper" class="doc doc-heading">
+            <code>InstancerWrapper</code>
+
+
+</h4>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="src.cixerlab.model.instancer_graph.InstancerGraph">InstancerGraph</span></code></p>
+
+
+
+        <p>Wrap an InstancerGraph with support for string and numeric inputs.</p>
+
+
+
+
+
+
+
+              <details class="quote">
+                <summary>Source code in <code>src/cixerlab/wrappers/instancer_wrapper.py</code></summary>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">InstancerWrapper</span><span class="p">(</span><span class="n">InstancerGraph</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Wrap an InstancerGraph with support for string and numeric inputs."""</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">known_symbols_map</span><span class="p">:</span>
+            <span class="n">MutableMapping</span><span class="p">[</span>
+                <span class="n">SymbolLike</span><span class="p">,</span>
+                <span class="n">Iterable</span><span class="p">[</span><span class="n">MathematicalExpressionLike</span><span class="p">]</span>
+                <span class="p">],</span>
+        <span class="n">math_exprs</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">MathematicalExpressionLike</span><span class="p">]</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Initialize the wrapper with known values and expressions.</span>
+
+<span class="sd">        :param known_symbols_map: A mapping from symbols, given as strings or</span>
+<span class="sd">            SymPy symbols, to iterables of possible values.</span>
+<span class="sd">        :param math_exprs: An iterable of expressions given as strings,</span>
+<span class="sd">            integers, or SymPy expressions.</span>
+<span class="sd">        """</span>
+        <span class="n">formatted_known_symbols</span> \
+            <span class="o">=</span> <span class="n">formatter</span><span class="o">.</span><span class="n">format_known_symbol_map</span><span class="p">(</span><span class="n">known_symbols_map</span><span class="p">)</span>
+        <span class="n">formatted_math_exprs</span> \
+            <span class="o">=</span> <span class="n">formatter</span><span class="o">.</span><span class="n">format_math_exprs</span><span class="p">(</span><span class="n">math_exprs</span><span class="p">)</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
+            <span class="n">formatted_known_symbols</span><span class="p">,</span>
+            <span class="n">formatted_math_exprs</span>
+        <span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h5 id="cixerlab.wrappers.instancer_wrapper.InstancerWrapper.__init__" class="doc doc-heading">
+            <code class="highlight language-python"><span class="fm">__init__</span><span class="p">(</span><span class="n">known_symbols_map</span><span class="p">,</span> <span class="n">math_exprs</span><span class="p">)</span></code>
+
+</h5>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Initialize the wrapper with known values and expressions.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>known_symbols_map</code></b>
+                  (<code><span title="typing.MutableMapping">MutableMapping</span>[<a class="autorefs autorefs-internal" title="SymbolLike = str | sp.Symbol
+
+  
+      module-attribute
+   (cixerlab.wrappers.instancer_wrapper.SymbolLike)" href="#cixerlab.wrappers.instancer_wrapper.SymbolLike">SymbolLike</a>, <span title="typing.Iterable">Iterable</span>[<a class="autorefs autorefs-internal" title="MathematicalExpressionLike = str | int | sp.Expr
+
+  
+      module-attribute
+   (cixerlab.wrappers.instancer_wrapper.MathematicalExpressionLike)" href="#cixerlab.wrappers.instancer_wrapper.MathematicalExpressionLike">MathematicalExpressionLike</a>]]</code>)
+              –
+              <div class="doc-md-description">
+                <p>A mapping from symbols, given as strings or
+SymPy symbols, to iterables of possible values.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>math_exprs</code></b>
+                  (<code><span title="typing.Iterable">Iterable</span>[<a class="autorefs autorefs-internal" title="MathematicalExpressionLike = str | int | sp.Expr
+
+  
+      module-attribute
+   (cixerlab.wrappers.instancer_wrapper.MathematicalExpressionLike)" href="#cixerlab.wrappers.instancer_wrapper.MathematicalExpressionLike">MathematicalExpressionLike</a>]</code>)
+              –
+              <div class="doc-md-description">
+                <p>An iterable of expressions given as strings,
+integers, or SymPy expressions.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/cixerlab/wrappers/instancer_wrapper.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+    <span class="bp">self</span><span class="p">,</span>
+    <span class="n">known_symbols_map</span><span class="p">:</span>
+        <span class="n">MutableMapping</span><span class="p">[</span>
+            <span class="n">SymbolLike</span><span class="p">,</span>
+            <span class="n">Iterable</span><span class="p">[</span><span class="n">MathematicalExpressionLike</span><span class="p">]</span>
+            <span class="p">],</span>
+    <span class="n">math_exprs</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">MathematicalExpressionLike</span><span class="p">]</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Initialize the wrapper with known values and expressions.</span>
+
+<span class="sd">    :param known_symbols_map: A mapping from symbols, given as strings or</span>
+<span class="sd">        SymPy symbols, to iterables of possible values.</span>
+<span class="sd">    :param math_exprs: An iterable of expressions given as strings,</span>
+<span class="sd">        integers, or SymPy expressions.</span>
+<span class="sd">    """</span>
+    <span class="n">formatted_known_symbols</span> \
+        <span class="o">=</span> <span class="n">formatter</span><span class="o">.</span><span class="n">format_known_symbol_map</span><span class="p">(</span><span class="n">known_symbols_map</span><span class="p">)</span>
+    <span class="n">formatted_math_exprs</span> \
+        <span class="o">=</span> <span class="n">formatter</span><span class="o">.</span><span class="n">format_math_exprs</span><span class="p">(</span><span class="n">math_exprs</span><span class="p">)</span>
+    <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="n">formatted_known_symbols</span><span class="p">,</span>
+        <span class="n">formatted_math_exprs</span>
+    <span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+  </div>
+
+    </div>
+
+</div>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../tech_stack/" class="btn btn-neutral float-left" title="Tech Stack"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../tech_stack/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../assets/mathjax.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

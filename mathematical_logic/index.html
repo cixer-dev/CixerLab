@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Mathematical Core - CixerLab</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../assets/_mkdocstrings.css" rel="stylesheet" />
+        <link href="../assets/notes.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Mathematical Core";
+        var mkdocs_page_input_path = "mathematical_logic.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/python.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> CixerLab
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../installation/">Installation</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Mathematical Core</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#what-is-an-expression">What Is an Expression?</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#what-is-a-known-symbols-map">What Is a Known Symbols Map?</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#what-is-a-graph-of-an-expression">What Is a Graph of an Expression?</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#why-is-it-important-for-an-expression-graph-to-be-a-dag">Why Is It Important for an Expression Graph to Be a DAG?</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#what-is-an-adjacent-graph">What Is an Adjacent Graph?</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#bibliography">Bibliography</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tech_stack/">Tech Stack</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../api/">API Reference</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">CixerLab</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Mathematical Core</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="mathematical-logic">Mathematical Logic</h1>
+<p>This section explains the main elements of the code from a mathematical perspective. It is organized around questions about how the code works. The questions are not arranged in a strict sequence, but reading them in order is recommended.</p>
+<p>The section first describes how an <code>InstancerGraph</code> object is solved, then explains the most important steps.</p>
+<p><img alt="D.1: The process for solving an InstancerGraph" src="../assets/solve_instancer_graph_flow.svg" /></p>
+<p><strong>D.1: The process for solving an <code>InstancerGraph</code></strong></p>
+<h2 id="what-is-an-expression">What Is an Expression?</h2>
+<p>The <code>expressions</code> parameter is a set of <code>SymPy.Expr</code> objects. Each <code>SymPy.Expr</code> represents an algebraic expression involving symbols and mathematical operations. In this library, each expression represents an equation whose right-hand side is zero. For example, the equations <span class="arithmatex">\(E = mc^2\)</span>, <span class="arithmatex">\(\sin(x) = \tan(x)\cos(x)\)</span>, and <span class="arithmatex">\(ax^2 + bx + c = 0\)</span> can be represented by the expressions <span class="arithmatex">\(E - mc^2\)</span>, <span class="arithmatex">\(\sin(x) - \tan(x)\cos(x)\)</span>, and <span class="arithmatex">\(ax^2 + bx + c\)</span>, respectively. The library uses this zero-residual form because of limitations in how it determines dependencies.</p>
+<p>For example:</p>
+<pre><code class="language-python">E, m, a, b, c, x = sp.symbols(&quot;E m a b c x&quot;)
+
+expressions = {
+    E - m * c**2,
+    sp.sin(x) - sp.tan(x) * sp.cos(x),
+    a * x**2 + b * x + c,
+}
+</code></pre>
+<blockquote>
+<p><strong>Warning:</strong> When using the model implementations directly, each symbol must be declared as a SymPy symbol. The wrappers provide more flexibility when accepting this parameter. In the following library examples, symbols are not declared manually for the sake of practicality.</p>
+</blockquote>
+<h2 id="what-is-a-known-symbols-map">What Is a Known Symbols Map?</h2>
+<p>The <code>known_symbols_map</code> maps symbols to vectors of possible values. Each vector is represented internally as a one-dimensional NumPy array.</p>
+<p>The value associated with each key in <code>known_symbols_map</code> is an array because the algorithm can handle symbols with multiple candidate values. Each value is considered during substitution of the discovered symbols. The solver also takes into account the assumptions declared on the original symbol when it was defined. For example, if a symbol is declared with the property <code>"positive=True"</code>, its solution will not be negative.</p>
+<p>The elements must be compatible with the substitutions performed using SymPy’s <code>subs</code> method, which is available on each <code>SymPy.Expr</code> object. They may be Python primitive values such as <code>int</code>, <code>float</code>, or <code>complex</code>, NumPy values, or SymPy values.</p>
+<p>For example:</p>
+<pre><code class="language-python">known_symbols_map = {
+    a: np.array([sp.pi]),
+    b: np.array([sp.Rational(1, 4)]),
+    c: np.array([3 * sp.I]),
+    d: np.array([-1], dtype=np.int64),
+}
+</code></pre>
+<p>The map is permitted to contain symbolic expressions involving other symbols. For example:</p>
+<pre><code class="language-python">known_symbols_map = {
+    y: x**2,
+    S: n * (n + 1) / 2,
+    c: a**2 + b**2,
+}
+</code></pre>
+<p>However, the library’s tests and solving logic do not treat symbolic relationships in the map as the intended way to represent dependencies. Instead, those relationships should be expressed as equations:</p>
+<pre><code class="language-python">expressions = {
+    y - x**2,
+    S - n * (n + 1) / 2,
+    c - a**2 - b**2,
+}
+</code></pre>
+<h2 id="what-is-a-graph-of-an-expression">What Is a Graph of an Expression?</h2>
+<p>Programmatically, a graph of an expression is a <code>GraphWrapper</code> object. This object takes two arguments: an expression and a <code>known_symbols_map</code>. From these arguments, it creates an <code>ExpressionAnalyzer</code> object, which generates a dependency map.</p>
+<p>Several processes occur inside <code>GraphWrapper</code> to produce this dependency map. First, the algorithm determines all the symbols in the expression. Then it solves the expression for each symbol to find its possible solutions in terms of the other symbols in the expression. If a symbol has more than one solution, all solutions are included, even if they contain complex-number terms. Once the algorithm has determined the possible solutions for the symbols, it counts the number of unknown symbols in each solution and selects the solution with the fewest unknown symbols. Finally, it creates the dependency map. In this map, each symbol in the original expression is represented as a key whose value is the set of unknown symbols in the selected solution with the fewest unknowns.</p>
+<p>Using this map, the <code>GraphWrapper</code> object can act as a directed graph constructed from the dependency map. Each vertex represents a symbol, and directed edges represent dependency relationships between symbols. An edge from vertex <span class="arithmatex">\(X\)</span> to vertex <span class="arithmatex">\(Y\)</span> means that <span class="arithmatex">\(Y\)</span> is in the set of dependent symbols for <span class="arithmatex">\(X\)</span> in the dependency map. In other words, if <span class="arithmatex">\(Y\)</span> is pointed to by <span class="arithmatex">\(X\)</span>, then <span class="arithmatex">\(Y\)</span> is needed to obtain the selected solutions for <span class="arithmatex">\(X\)</span>.</p>
+<p>For example, consider this <code>GraphWrapper</code> instance:</p>
+<pre><code class="language-python">expr = F - a * m
+
+known_symbols_map = {
+    F: np.array([10]),
+}
+
+graph = GraphWrapper(expr, known_symbols_map)
+</code></pre>
+<p>The internal representation of <code>graph</code> may look like this:</p>
+<p><img alt="D.2: Graph representation of the expression involving F, m, and a" src="../assets/graph_f_m_a.svg" /></p>
+<p><strong>D.2: Graph representation of the expression involving <span class="arithmatex">\(F\)</span>, <span class="arithmatex">\(m\)</span>, and <span class="arithmatex">\(a\)</span></strong></p>
+<p>Here, vertex <span class="arithmatex">\(F\)</span> has no outgoing edges. This is because <span class="arithmatex">\(F\)</span> is a known value, so the algorithm does not solve for it. Therefore, <span class="arithmatex">\(F\)</span> has no dependencies. Moreover, <span class="arithmatex">\(F\)</span> cannot be a dependency of another symbol vertex because, in this representation, dependencies contain only unknown symbols.</p>
+<p>The symbol <span class="arithmatex">\(a\)</span> depends on <span class="arithmatex">\(m\)</span> because the algebraic solution for <span class="arithmatex">\(a\)</span> in this expression is:</p>
+<div class="arithmatex">\[
+a = \frac{F}{m}
+\]</div>
+<p>The symbols in this solution are <span class="arithmatex">\(F\)</span> and <span class="arithmatex">\(m\)</span>. However, <span class="arithmatex">\(F\)</span> is a known symbol, so only <span class="arithmatex">\(m\)</span> is selected as a dependency.</p>
+<p>Similarly, the algebraic solution for <span class="arithmatex">\(m\)</span> in this expression is:</p>
+<div class="arithmatex">\[
+m = \frac{F}{a}
+\]</div>
+<p>Again, <span class="arithmatex">\(F\)</span> is a known symbol, so <span class="arithmatex">\(a\)</span> is the only symbol in the solution that is treated as a dependency.</p>
+<p>The dependency map therefore looks like this internally:</p>
+<pre><code class="language-python">dependency_map = {
+    F: set(),
+    a: {m},
+    m: {a},
+}
+</code></pre>
+<p>This is why <span class="arithmatex">\(a\)</span> depends on <span class="arithmatex">\(m\)</span> and <span class="arithmatex">\(m\)</span> depends on <span class="arithmatex">\(a\)</span>.</p>
+<blockquote>
+<p><strong>Note:</strong> <code>GraphWrapper</code> contains methods that handle dependencies in different ways. This section describes only the formatted graph representation. Keep this in mind if you implement this class in your own system.</p>
+</blockquote>
+<p>Another way to represent relationships between symbols is to include directed edges from <span class="arithmatex">\(X\)</span> to <span class="arithmatex">\(Y\)</span> even when <span class="arithmatex">\(Y\)</span> is a known symbol. This approach is more natural from an algebraic perspective and forms the basis of the unformatted graph representation shown below.</p>
+<p>The following is an example of the same graph in the unformatted representation:</p>
+<p><img alt="D.3: Unformatted graph representation of the expression involving F, m, and a" src="../assets/unformatted_graph_f_m_a.svg" /></p>
+<p><strong>D.3: Unformatted graph representation of the expression involving <span class="arithmatex">\(F\)</span>, <span class="arithmatex">\(m\)</span>, and <span class="arithmatex">\(a\)</span></strong></p>
+<p>Another example uses the following expression and known values:</p>
+<pre><code class="language-python">expr = F_1 + F_2 + F_3 + F_r
+
+known_symbols_map = {
+    F_1: np.array([-10]),
+    F_2: np.array([20]),
+    F_3: np.array([1]),
+}
+
+graph = GraphWrapper(expr, known_symbols_map)
+</code></pre>
+<p>The unformatted graph may look like this:</p>
+<p><img alt="D.4: Unformatted graph representation of the expression involving forces" src="../assets/unformatted_forces_graph.svg" /></p>
+<p><strong>D.4: Unformatted graph representation of the expression involving forces</strong></p>
+<h2 id="why-is-it-important-for-an-expression-graph-to-be-a-dag">Why Is It Important for an Expression Graph to Be a DAG?</h2>
+<p>A directed acyclic graph (DAG) is a directed graph that contains no directed cycles. In a directed cycle, following the edges from a vertex eventually leads back to that same vertex. A DAG has at least one topological ordering.</p>
+<p>In CixerLab, the <code>GraphWrapper.is_dag</code> property returns <code>True</code> if the formatted dependency graph is acyclic and <code>False</code> if it contains cycles. The check is performed on an <code>igraph</code> graph built from the dependency map, using an implementation of Kahn’s algorithm. When the dependency graph is acyclic, <code>GraphWrapper</code> can use the solution expressions and substitute known values to evaluate the unknown symbols.</p>
+<blockquote>
+<p><strong>Note:</strong> The returned values are stored in NumPy arrays as exact symbolic objects, which preserves their precision. For example, if the algorithm solves for a symbol whose mathematical value is <span class="arithmatex">\(\frac{\pi^2}{6}\)</span>, it represents the value as <code>SymPy.pi**2/6</code> rather than as an approximated floating-point value such as <code>1.644934067</code>.</p>
+</blockquote>
+<p>This method does not, by itself, prove that an arbitrary mathematical equation has an algebraic solution that can be substituted with known symbols to obtain a numerical solution. However, it is often an effective method for solving systems that can be solved sequentially rather than simultaneously. The method is covered by numerous test cases in the project's test directory, including solutions involving complex numbers, polynomial expressions, fractional expressions, and systems involving trigonometric functions, exponential functions, logarithmic functions, derivatives, and integration with multiple variables.</p>
+<p>Consider the following example:</p>
+<p><img alt="D.5: Dependency graph for the Newtonian position equation" src="../assets/graph_newtonian_position.svg" /></p>
+<p><strong>D.5: Dependency graph for the Newtonian position equation</strong></p>
+<p>The graph represents the following expression and known values:</p>
+<pre><code class="language-python">expr = X - (X_0 + v * t + a * t**2 / 2)
+
+known_symbols_map = {
+    X: np.array([100]),
+    v: np.array([10]),
+    t: np.array([2]),
+    a: np.array([3]),
+}
+
+graph = GraphWrapper(expr, known_symbols_map)
+</code></pre>
+<p>Here, <span class="arithmatex">\(X_0\)</span> is the only unknown symbol. Rearranging the expression gives:</p>
+<div class="arithmatex">\[
+X_0 = X - vt - \frac{at^2}{2}
+\]</div>
+<p>Substituting the known values gives <span class="arithmatex">\(X_0 = 74\)</span>.</p>
+<p>Using the representation method described earlier, the algorithm can determine that the dependency map of the graph is:</p>
+<pre><code class="language-python">dependency_map = {
+    X_0: set(),
+    X: set(),
+    v: set(),
+    t: set(),
+    a: set(),
+}
+</code></pre>
+<p>It can then determine that the graph is a DAG and that all the other symbols have known values.</p>
+<h2 id="what-is-an-adjacent-graph">What Is an Adjacent Graph?</h2>
+<p>Two graphs, <span class="arithmatex">\(G_1\)</span> and <span class="arithmatex">\(G_2\)</span>, are adjacent in this context if they share at least one unknown symbol. <code>InstancerGraph</code> uses these shared unknown symbols to identify which expressions may be affected when new values are inferred.</p>
+<p>Consider the following diagram:</p>
+<p><img alt="D.6: Example of adjacent graphs in an InstancerGraph" src="../assets/instancer_graph_example.svg" /></p>
+<p><strong>D.6: Example of adjacent graphs in an <code>InstancerGraph</code></strong></p>
+<p>Here, <span class="arithmatex">\(G_2\)</span> is adjacent to <span class="arithmatex">\(G_1\)</span> because they share the unknown symbol <span class="arithmatex">\(m\)</span>. Likewise, <span class="arithmatex">\(G_2\)</span> is adjacent to <span class="arithmatex">\(G_3\)</span> because they share the unknown symbol <span class="arithmatex">\(a\)</span>. <code>InstancerGraph</code> is an undirected, simple graph, unlike the directed graphs used by <code>GraphWrapper</code>.</p>
+<p>When <code>InstancerGraph.solve_solvable_symbols</code> finds and solves the initial DAGs, it updates the <code>known_symbols_map</code> with the inferred values. It then checks the graphs adjacent to the currently solvable DAGs to determine whether any have become DAGs after the update. This process repeats until no more adjacent graphs can be solved.</p>
+<p>Restricting these subsequent checks to adjacent graphs is an implementation optimization. Checking only adjacent graphs, rather than every graph corresponding to an equation in the system, significantly reduces the number of checks required for large graphs. Under the library’s dependency model, a graph that shares no unknown symbols with the solved DAGs cannot be affected by the values inferred from them.</p>
+<h2 id="bibliography">Bibliography</h2>
+<p>Csárdi, G., &amp; Nepusz, T. (2006). The igraph software package for complex network research. <em>InterJournal, Complex Systems</em>, 1695. <a href="https://igraph.org">https://igraph.org</a></p>
+<p>Harris, C. R., Millman, K. J., van der Walt, S. J., Gommers, R., Virtanen, P., Cournapeau, D., Wieser, E., Taylor, J., Berg, S., Smith, N. J., Kern, R., Picus, M., Hoyer, S., van Kerkwijk, M. H., Brett, M., Haldane, A., Fernández del Río, J., Wiebe, M., Peterson, P., . . . Oliphant, T. E. (2020). Array programming with NumPy. <em>Nature, 585</em>, 357–362. <a href="https://doi.org/10.1038/s41586-020-2649-2">https://doi.org/10.1038/s41586-020-2649-2</a></p>
+<p>Kahn, A. B. (1962). Topological sorting of large networks. <em>Communications of the ACM, 5</em>(11), 558–562. <a href="https://doi.org/10.1145/368996.369025">https://doi.org/10.1145/368996.369025</a></p>
+<p>Meurer, A., Smith, C. P., Paprocki, M., Čertík, O., Kirpichev, S. B., Rocklin, M., Kumar, A., Ivanov, S., Moore, J. K., Singh, R., Rathnayake, T., Vig, S., Granger, B. E., Muller, R. P., Bonazzi, F., Gupta, H., Vats, S., Johansson, F., Pedregosa, F., . . . Scopatz, A. (2017). SymPy: Symbolic computing in Python. <em>PeerJ Computer Science, 3</em>, Article e103. <a href="https://doi.org/10.7717/peerj-cs.103">https://doi.org/10.7717/peerj-cs.103</a></p>
+<p>Wilson, R. J. (2010). <em>Introduction to graph theory</em> (5th ed.). Pearson.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../installation/" class="btn btn-neutral float-left" title="Installation"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../tech_stack/" class="btn btn-neutral float-right" title="Tech Stack">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../installation/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../tech_stack/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../assets/mathjax.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
