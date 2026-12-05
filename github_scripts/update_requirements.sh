@@ -11,7 +11,7 @@ trap '
     exit "$exit_code"
 ' ERR
 
-bash github_scripts/poetry_initializer/linux_poetry_initializer.sh
+bash github_scripts/linux_poetry_initializer.sh
 
 echo "Installing poetry-plugin-export..."
 

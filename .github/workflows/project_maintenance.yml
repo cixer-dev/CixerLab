@@ -100,9 +100,12 @@ jobs:
         run: |
           set -Eeuo pipefail
 
-          poetry run python -m github_scripts.project_version_analyzer.main \
+          if ! poetry run python -m github_scripts.project_version_analyzer.main \
             "$PREVIOUS_PYPROJECT_PATH" \
-            "$CURRENT_PYPROJECT_PATH"
+            "$CURRENT_PYPROJECT_PATH"; then
+            echo "Error: Failed to determine the current and previous project versions." >&2
+            exit 1
+          fi
 
       - name: Compare previous and current versions
         id: compare_versions
@@ -266,6 +269,19 @@ jobs:
               exit 1
               ;;
           esac
+
+      - name: Build the site
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          bash github_scripts/page_builder.sh
+
+      - name: Deploy the site
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist/site
+          publish_branch: gh-pages
 
       - name: Publish distribution to PyPI
         if: >-

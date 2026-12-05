@@ -1,0 +1,40 @@
+site_name: CixerLab
+docs_dir: wiki
+site_dir: dist/site
+
+nav:
+  - Home: index.md
+  - Installation: installation.md
+  - Mathematical Core: mathematical_logic.md
+  - Tech Stack: tech_stack.md
+  - API Reference: api.md
+
+theme:
+  name: readthedocs
+  highlightjs: true
+  hljs_languages:
+    - python
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths:
+            - src
+          options:
+            docstring_style: sphinx
+            show_source: true
+
+markdown_extensions:
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.magiclink
+  - admonition
+
+extra_javascript:
+  - assets/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js
+
+extra_css:
+  - assets/notes.css

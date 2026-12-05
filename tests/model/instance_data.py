@@ -12,7 +12,7 @@ class InstanceData:
     """Store data used by the TestInstancerGraph fixtures."""
 
     known_symbols_map: dict[sp.Symbol, np.ndarray]
-    exprs: Iterable[sp.Expr]
+    exprs: set[sp.Expr]
     exprs_to_dependency: dict[sp.Expr, set[sp.Symbol]]
     solvable_exprs: Iterable[sp.Expr]
     graphs: set[GraphWrapper]
