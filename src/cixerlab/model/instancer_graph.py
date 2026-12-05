@@ -79,7 +79,7 @@ class InstancerGraph:
         """
         :return: A set of graphs adjacent to the currently solvable DAGs.
         """
-        adjacent_graphs = []
+        adjacent_graphs = set()
         for graph_i in self.all_dags:
             adjacent_graphs_expr_i \
                 = self.graph_expr_to_dependency[graph_i.expr]
@@ -88,8 +88,8 @@ class InstancerGraph:
                 for graph_expr in adjacent_graphs_expr_i
                 ]
             for graph in adjacent_graphs_i:
-                adjacent_graphs.append(graph)
-        return set(adjacent_graphs)
+                adjacent_graphs.add(graph)
+        return adjacent_graphs
 
     def _update_instance(self, dag: GraphWrapper) -> None:
         """Update the known symbols and solved expressions using a DAG's

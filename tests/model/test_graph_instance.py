@@ -335,7 +335,7 @@ def complex_constant_eq() -> InstanceData:
 
     return InstanceData(
         known_symbols,
-        exprs,
+        exprs,  # type: ignore
         expr_to_dep,  # type: ignore
         solvable_exprs,
         graphs,
@@ -367,7 +367,10 @@ def data(request) -> InstanceData:
 class TestGraphInstance:
     @pytest.fixture(autouse=True)
     def initialize_instance(self, data: InstanceData) -> None:
-        self.instance = InstancerGraph(data.known_symbols_map, data.exprs)
+        self.instance = InstancerGraph(
+            data.known_symbols_map,
+            data.exprs
+        )
 
     def test_graph_wrapper_prop(self) -> None:
         for graph in self.instance.graph_wrappers:
