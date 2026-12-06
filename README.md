@@ -1,4 +1,4 @@
 # CixerLab
 CixerLab is a mathematical computer algebra system (CAS) library that provides tools for inferring unknown variables and determining their values in a system of expressions. Given a system of expressions and the values of known symbols within that system, the library determines the possible values of the unknown symbols. To determine the order in which the system can be solved, CixerLab represents expressions as directed acyclic graphs (DAGs) and uses graph-theoretic algorithms to solve them sequentially, incorporating inferred values until the system is fully resolved.
 
-You can find more information about the installation, functioning, and technical aspects of the library on the project's wiki.
+You can find more information about the installation, functioning, and technical aspects of the library on the [project's wiki](https://cixer-dev.github.io/CixerLab/).
